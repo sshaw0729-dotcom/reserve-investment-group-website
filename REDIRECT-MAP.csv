@@ -6,3 +6,5 @@ from_path,to_path,type,reason,date_added
 /m/*,/,301,"Wildcard catch-all for other old portal sub-pages under /m/ (login-gated area, e.g. /m/login?r=/real-wealth-weekly).",2026-08-09
 /rons-resources/*,/insights/,301,"Old blog/resource hub (e.g. /rons-resources/f/5-fixed-indexed-annuity-myths-busted, found via search cache). No equivalent article exists yet on the new site; redirected to the closest live content hub rather than a specific article.",2026-08-09
 /real-wealth-weekly,/insights/,301,"Old gated newsletter/webinar area. Feature discontinued; redirected to closest live content hub.",2026-08-09
+/protect,/schedule/,302,"Mortgage-protection campaign short URL (mailer/QR attribution path) — temporary redirect to the live booking page until the /mortgage-protection landing page is built, then re-points there. Added at Ron's direction.",2026-10-24
+/protect/,/schedule/,302,"Trailing-slash variant of the above.",2026-10-24
