@@ -1,6 +1,64 @@
 import { track } from "../../lib/analytics/track";
+import { mountTurnstile, turnstileEnabled, type TurnstileHandle } from "../../lib/turnstile-client";
 
 type FunnelLeadOptions = { formId: string; pageSlug: string; successPanel?: HTMLElement | null };
+
+// --- Cloudflare Turnstile spam gate (added 2026-10-31) ----------------
+// Every funnel form gets a widget mounted just before its submit
+// button; submitFunnelLead refuses to send without a token and the
+// server verifies it. Multi-step forms keep later steps hidden, and
+// Turnstile can't render into a hidden container, so the widget
+// renders lazily the first time its container nears the viewport.
+// While NEXT_PUBLIC_TURNSTILE_SITE_KEY is unset this is all inert.
+const funnelTurnstileHandles = new WeakMap<HTMLFormElement, TurnstileHandle | null>();
+const funnelTurnstileMounting = new WeakSet<HTMLFormElement>();
+
+export function mountFunnelTurnstile(form: HTMLFormElement) {
+  if (!turnstileEnabled() || funnelTurnstileMounting.has(form)) return;
+  funnelTurnstileMounting.add(form);
+  const container = document.createElement("div");
+  container.className = "form-turnstile";
+  const submitButton = form.querySelector('button[type="submit"]');
+  if (submitButton) submitButton.before(container);
+  else form.append(container);
+  const render = () => {
+    void mountTurnstile(container, () => {}).then((handle) => {
+      funnelTurnstileHandles.set(form, handle);
+    });
+  };
+  if (typeof IntersectionObserver !== "undefined") {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          render();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+    observer.observe(container);
+  } else {
+    render();
+  }
+}
+
+function destroyFunnelTurnstile(form: HTMLFormElement) {
+  funnelTurnstileHandles.get(form)?.destroy();
+  funnelTurnstileHandles.delete(form);
+  funnelTurnstileMounting.delete(form);
+}
+
+function showSubmitError(form: HTMLFormElement, message: string) {
+  let error = form.querySelector<HTMLElement>("[data-submit-error]");
+  if (!error) {
+    error = document.createElement("p");
+    error.dataset.submitError = "true";
+    error.className = "form-error";
+    error.setAttribute("role", "alert");
+    form.append(error);
+  }
+  error.textContent = message;
+}
 
 function fieldValue(form: HTMLFormElement, selectors: string) {
   return form.querySelector<HTMLInputElement>(selectors)?.value.trim() ?? "";
@@ -97,6 +155,17 @@ export async function submitFunnelLead(form: HTMLFormElement, options: FunnelLea
     track("form_validation_error", { form_id: options.formId, page_slug: options.pageSlug });
     return false;
   }
+  // Spam gate (2026-10-31): no Turnstile token, no submission. The
+  // server verifies the token before accepting the lead.
+  let turnstileToken = "";
+  if (turnstileEnabled()) {
+    turnstileToken = funnelTurnstileHandles.get(form)?.getToken() ?? "";
+    if (!turnstileToken) {
+      showSubmitError(form, "Please complete the verification check above the submit button, then try again.");
+      track("form_validation_error", { form_id: options.formId, page_slug: options.pageSlug });
+      return false;
+    }
+  }
   submitButton?.setAttribute("disabled", "true");
   const priorLabel = submitButton?.textContent ?? "Submit";
   if (submitButton) submitButton.textContent = "Submitting…";
@@ -104,7 +173,7 @@ export async function submitFunnelLead(form: HTMLFormElement, options: FunnelLea
     const response = await fetch("/.netlify/functions/submit-lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ firstName, lastName, email, phone, areaOfInterest: "other", preferredContactMethod: phone ? "phone" : "email", consent, formId: options.formId, pageSlug: options.pageSlug, website: "", funnelData: collectFunnelData(form, options.formId), ...(options.formId.startsWith("quote-") ? { quoteData: collectQuoteData(form) } : {}), ...(options.formId === "annuity-checkup-apply" ? { checkupData: collectCheckupData(form) } : {}) }),
+      body: JSON.stringify({ firstName, lastName, email, phone, areaOfInterest: "other", preferredContactMethod: phone ? "phone" : "email", consent, formId: options.formId, pageSlug: options.pageSlug, website: "", turnstileToken, funnelData: collectFunnelData(form, options.formId), ...(options.formId.startsWith("quote-") ? { quoteData: collectQuoteData(form) } : {}), ...(options.formId === "annuity-checkup-apply" ? { checkupData: collectCheckupData(form) } : {}) }),
     });
     if (!response.ok) throw new Error("Lead submission failed");
     form.querySelectorAll<HTMLElement>(".form-step").forEach((step) => (step.hidden = true));
@@ -114,15 +183,10 @@ export async function submitFunnelLead(form: HTMLFormElement, options: FunnelLea
     track("form_submitted", { form_id: options.formId, page_slug: options.pageSlug });
     return true;
   } catch {
-    let error = form.querySelector<HTMLElement>("[data-submit-error]");
-    if (!error) {
-      error = document.createElement("p");
-      error.dataset.submitError = "true";
-      error.className = "form-error";
-      error.setAttribute("role", "alert");
-      form.append(error);
-    }
-    error.textContent = "Something went wrong. Please try again or call (216) 284-3615.";
+    // Turnstile tokens are single-use: force a fresh challenge so a
+    // retry doesn't resubmit the spent token and fail verification.
+    funnelTurnstileHandles.get(form)?.reset();
+    showSubmitError(form, "Something went wrong. Please try again or call (216) 284-3615.");
     return false;
   } finally {
     submitButton?.removeAttribute("disabled");
@@ -161,10 +225,12 @@ export function wireMultiStepForm(form: HTMLFormElement | null, options: FunnelL
   backButtons.forEach((button) => button.addEventListener("click", onBack));
   const onSubmit = (event: SubmitEvent) => { event.preventDefault(); void submitFunnelLead(form, options); };
   form.addEventListener("submit", onSubmit as EventListener);
+  mountFunnelTurnstile(form);
   return () => {
     nextButtons.forEach((button) => button.removeEventListener("click", onNext));
     backButtons.forEach((button) => button.removeEventListener("click", onBack));
     form.removeEventListener("submit", onSubmit as EventListener);
     form.removeEventListener("focusin", onFocus);
+    destroyFunnelTurnstile(form);
   };
 }

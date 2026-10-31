@@ -1,6 +1,8 @@
 "use client";
 import { useRef, useState } from "react";
 import { track } from "../../lib/analytics/track";
+import { turnstileEnabled } from "../../lib/turnstile-client";
+import { TurnstileWidget } from "./TurnstileWidget";
 
 type LeadFormProps = {
   formId: string;
@@ -12,12 +14,14 @@ type LeadFormProps = {
   submitLabel?: string;
 };
 
-type FieldErrors = Partial<Record<"firstName" | "lastName" | "email" | "consent", string>>;
+type FieldErrors = Partial<Record<"firstName" | "lastName" | "email" | "consent" | "verification", string>>;
 
 export function LeadForm({ formId, pageSlug, areaOfInterestDefault, downloadHref, downloadLabel, variant = "full", submitLabel }: LeadFormProps) {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
   const startedRef = useRef(false);
+  const turnstileTokenRef = useRef<string | null>(null);
+  const [widgetResetKey, setWidgetResetKey] = useState(0);
   const compact = variant === "compact";
 
   function handleFocus() {
@@ -40,6 +44,13 @@ export function LeadForm({ formId, pageSlug, areaOfInterestDefault, downloadHref
     if (!lastName) nextErrors.lastName = "Last name is required.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) nextErrors.email = "Enter a valid email address.";
     if (!consent) nextErrors.consent = "Please confirm you'd like us to contact you.";
+
+    // Spam gate (2026-10-31): when Turnstile is configured, a visitor
+    // must hold a fresh widget token before the submission leaves the
+    // browser; the server verifies it again before accepting the lead.
+    if (turnstileEnabled() && !turnstileTokenRef.current) {
+      nextErrors.verification = "Please complete the verification check below.";
+    }
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
@@ -65,6 +76,7 @@ export function LeadForm({ formId, pageSlug, areaOfInterestDefault, downloadHref
           formId,
           pageSlug,
           website: formData.get("website") ?? "",
+          turnstileToken: turnstileTokenRef.current ?? "",
         }),
       });
       if (!res.ok) throw new Error("submission failed");
@@ -72,6 +84,10 @@ export function LeadForm({ formId, pageSlug, areaOfInterestDefault, downloadHref
       track("form_submitted", { form_id: formId, page_slug: pageSlug });
     } catch {
       setStatus("error");
+      // Turnstile tokens are single-use: force a fresh challenge so a
+      // retry doesn't resubmit the spent token and fail verification.
+      turnstileTokenRef.current = null;
+      setWidgetResetKey((key) => key + 1);
     }
   }
 
@@ -169,6 +185,17 @@ export function LeadForm({ formId, pageSlug, areaOfInterestDefault, downloadHref
           I&apos;d like to be contacted about the services described on this page. See our <a href="/privacy/">Privacy Policy</a>.
         </label>
         {errors.consent && <span id={`${formId}-consent-error`} className="form-error">{errors.consent}</span>}
+      </div>
+
+      <div className="form-field">
+        <TurnstileWidget
+          resetKey={widgetResetKey}
+          onTokenChange={(token) => {
+            turnstileTokenRef.current = token;
+            if (token) setErrors((prev) => ({ ...prev, verification: undefined }));
+          }}
+        />
+        {errors.verification && <span className="form-error" role="alert">{errors.verification}</span>}
       </div>
 
       <button type="submit" className="btn btn-primary" disabled={status === "submitting"}>

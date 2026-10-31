@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import "../../styles/funnel.css";
 import { useFunnelTheme } from "./useFunnelTheme";
-import { submitFunnelLead } from "./wireMultiStepForm";
+import { mountFunnelTurnstile, submitFunnelLead } from "./wireMultiStepForm";
 import { MERCHANT_BODY_HTML } from "./content/merchant.body";
 import { track } from "../../lib/analytics/track";
 
@@ -48,6 +48,11 @@ export default function MerchantServicesPage() {
     }
 
     if (detailsForm) {
+      // Spam gate (2026-10-31): this form submits via submitFunnelLead
+      // directly (no wireMultiStepForm), so mount its Turnstile widget
+      // here. The form stays hidden until the statement step reveals
+      // it; the widget renders lazily once it becomes visible.
+      mountFunnelTurnstile(detailsForm);
       let formStarted = false;
       const onFocus = () => {
         if (formStarted) return;

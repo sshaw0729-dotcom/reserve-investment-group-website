@@ -9,6 +9,7 @@ import {
   FOLK_WEBSITE_LEADS_GROUP_ID,
 } from "./lib/folk";
 import { sendGraphMail } from "./lib/msgraph";
+import { turnstileConfigured, verifyTurnstileToken } from "./lib/turnstile";
 
 const MAX_BODY_BYTES = 65_536;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -44,6 +45,7 @@ const ALLOWED_FIELDS = [
   "formId",
   "pageSlug",
   "website",
+  "turnstileToken",
   "funnelData",
   "quoteData",
   "checkupData",
@@ -324,6 +326,26 @@ export const handler: Handler = async (event) => {
     if (website) {
       console.log("[submit-lead] rejected honeypot submission");
       return { statusCode: 200, body: JSON.stringify({ ok: true }) };
+    }
+
+    // Spam gate (2026-10-31): Cloudflare Turnstile. Enforced only when
+    // TURNSTILE_SECRET_KEY is set in Netlify — until then the gate is
+    // inert and submissions flow as before (one log line per request so
+    // the unconfigured state is visible in function logs). Once the
+    // secret exists, a submission without a token Cloudflare verifies
+    // is rejected BEFORE any Folk record or alert email is created.
+    if (turnstileConfigured()) {
+      const turnstileToken = cleanString(submission.turnstileToken, 2048);
+      const clientIp = event.headers["x-nf-client-connection-ip"] ?? event.headers["client-ip"];
+      const verified = turnstileToken ? await verifyTurnstileToken(turnstileToken, clientIp) : false;
+      if (!verified) {
+        console.log("[submit-lead] rejected failed Turnstile verification", {
+          formId: cleanString(submission.formId, 120) ?? "unknown",
+        });
+        return { statusCode: 403, body: JSON.stringify({ ok: false, error: "verification_failed" }) };
+      }
+    } else {
+      console.log("[submit-lead] Turnstile not configured (TURNSTILE_SECRET_KEY unset) — verification skipped");
     }
 
     const firstName = cleanString(submission.firstName, 80);

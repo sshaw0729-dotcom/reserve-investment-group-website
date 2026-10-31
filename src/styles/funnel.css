@@ -281,6 +281,10 @@
 /* ============ Form ============ */
 
 .rig-funnel-page .lead-form { background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-8); box-shadow: var(--shadow-lg); }
+/* Cloudflare Turnstile widget slot (spam gate, 2026-10-31) — injected
+   before the submit button by wireMultiStepForm; min-height reserves
+   the widget's space so the button doesn't jump when it renders. */
+.rig-funnel-page .form-turnstile { margin: var(--space-3, 12px) 0; min-height: 65px; }
 
 .rig-funnel-page .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
 
