@@ -4,6 +4,7 @@ import { buildLeadFromFolkPerson } from "./lib/outbound-lead";
 import { emitShadowLog, outboundLiveEnabled } from "./lib/outbound-mode";
 import { createOutboundWriter, type FolkSequenceWriter } from "./lib/outbound-folk-writer";
 import {
+  effectiveDisposition,
   parseRetellCallEvent,
   verifyRetellSignature,
   type RetellCallEvent,
@@ -68,7 +69,8 @@ export async function handleRetellCallEvent(
   if (evt.event !== "call_analyzed" && evt.event !== "call_ended") {
     return { handled: false, reason: "event_ignored" };
   }
-  if (!evt.disposition || !DISPOSITIONS.has(evt.disposition)) {
+  const disposition = effectiveDisposition(evt);
+  if (!disposition || !DISPOSITIONS.has(disposition)) {
     emitShadowLog({
       source: "retell-webhook",
       action: "call_outcome_missing_disposition",
@@ -88,11 +90,18 @@ export async function handleRetellCallEvent(
 
   const result = transitionForCallOutcome(
     lead,
-    { disposition: evt.disposition as CallDisposition, label: evt.disposition },
+    { disposition: disposition as CallDisposition, label: disposition },
     now
   );
   const fields: Record<string, unknown> = { ...result.folkFields };
   const noteParts = [result.note];
+  // The agent's remaining post-call fields land on the same §6.6 note
+  // so Bethany sees the full outcome in one place.
+  if (evt.booked !== undefined) noteParts.push(`Booked: ${evt.booked ? "yes" : "no"}`);
+  if (evt.handoffRequested) noteParts.push("Handoff requested: yes");
+  if (evt.optoutDetected) noteParts.push("Opt-out detected in call analysis: yes");
+  if (evt.callbackPreference) noteParts.push(`Callback preference: ${evt.callbackPreference}`);
+  if (evt.leadNotesForBethany) noteParts.push(`Notes for Bethany: ${evt.leadNotesForBethany}`);
   if (evt.recordingUrl) noteParts.push(`Recording: ${evt.recordingUrl}`);
   if (evt.transcript) {
     const clean = evt.transcript.replace(/\s+/g, " ").trim();
@@ -105,12 +114,12 @@ export async function handleRetellCallEvent(
     personId: lead.personId,
     action: "call_outcome_applied",
     detail: {
-      disposition: evt.disposition,
+      disposition,
       stopped: Boolean(result.transition),
       urgent: result.transition?.urgent ?? false,
     },
   });
-  return { handled: true, disposition: evt.disposition };
+  return { handled: true, disposition };
 }
 
 export const handler: Handler = async (event) => {

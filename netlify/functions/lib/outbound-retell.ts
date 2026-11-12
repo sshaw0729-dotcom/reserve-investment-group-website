@@ -48,6 +48,12 @@ export async function retellCreateCall(input: {
   voicemailAllowed: boolean;
   firstName?: string;
   line?: string;
+  /** Lead origin, end-to-end traceability: the intake source token
+   * (e.g. "website", "vendor:acme") and its human label. When set,
+   * both ride into the call metadata and the agent's dynamic
+   * variables so every call knows where the lead came from. */
+  source?: string;
+  sourceLabel?: string;
 }): Promise<RetellCallResult> {
   const requestShape = {
     from_number: process.env.RETELL_FROM_NUMBER ?? null,
@@ -64,10 +70,16 @@ export async function retellCreateCall(input: {
       // post-call analysis fields feeding the Folk log (§5.3.4).
       warm_transfer_number: WARM_TRANSFER_NUMBER,
       recording_enabled: true,
+      ...(input.source
+        ? { lead_source: input.source, lead_source_label: input.sourceLabel ?? input.source }
+        : {}),
     },
     retell_llm_dynamic_variables: {
       first_name: input.firstName ?? "",
       line: input.line ?? "",
+      ...(input.source
+        ? { source: input.source, source_label: input.sourceLabel ?? input.source }
+        : {}),
     },
   };
 
@@ -131,9 +143,31 @@ export type RetellCallEvent = {
   fromNumber?: string;
   personId?: string;
   disposition?: string;
+  // The agent's remaining post-call analysis fields ("RIG — Website
+  // Lead Follow-Up" post-call data). disposition stays the primary
+  // signal; these refine it — see effectiveDisposition.
+  booked?: boolean;
+  handoffRequested?: boolean;
+  optoutDetected?: boolean;
+  callbackPreference?: string;
+  leadNotesForBethany?: string;
   transcript?: string;
   recordingUrl?: string;
 };
+
+function asBool(value: unknown): boolean | undefined {
+  if (typeof value === "boolean") return value;
+  if (typeof value === "string") {
+    const v = value.trim().toLowerCase();
+    if (v === "true" || v === "yes") return true;
+    if (v === "false" || v === "no") return false;
+  }
+  return undefined;
+}
+
+function asText(value: unknown): string | undefined {
+  return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
 
 export function parseRetellCallEvent(payload: unknown): RetellCallEvent | null {
   if (!payload || typeof payload !== "object") return null;
@@ -151,7 +185,24 @@ export function parseRetellCallEvent(payload: unknown): RetellCallEvent | null {
     fromNumber: typeof call.from_number === "string" ? call.from_number : undefined,
     personId: typeof metadata.folk_person_id === "string" ? metadata.folk_person_id : undefined,
     disposition: typeof custom.disposition === "string" ? custom.disposition : undefined,
+    booked: asBool(custom.booked),
+    handoffRequested: asBool(custom.handoff_requested),
+    optoutDetected: asBool(custom.optout_detected),
+    callbackPreference: asText(custom.callback_preference),
+    leadNotesForBethany: asText(custom.lead_notes_for_bethany),
     transcript: typeof call.transcript === "string" ? call.transcript : undefined,
     recordingUrl: typeof call.recording_url === "string" ? call.recording_url : undefined,
   };
+}
+
+/** The disposition the stop rules act on. A spoken opt-out detected in
+ * the analysis always wins (hard stop, §6.3); an explicit disposition
+ * from the agent comes next; the booked / handoff flags fill in when
+ * the agent emitted no disposition string. */
+export function effectiveDisposition(evt: RetellCallEvent): string | undefined {
+  if (evt.optoutDetected) return "optout";
+  if (evt.disposition) return evt.disposition;
+  if (evt.booked) return "booked";
+  if (evt.handoffRequested) return "human_requested";
+  return undefined;
 }

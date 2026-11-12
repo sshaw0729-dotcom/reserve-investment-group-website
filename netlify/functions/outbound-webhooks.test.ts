@@ -221,4 +221,42 @@ describe("handleRetellCallEvent — call outcomes land in Folk", () => {
     expect(result).toMatchObject({ handled: false, reason: "no_disposition" });
     expect(writer.updates).toHaveLength(0);
   });
+
+  it("a detected opt-out overrides a softer disposition and lands the extra post-call fields on the note", async () => {
+    const writer = new MockFolkWriter();
+    const result = await handleRetellCallEvent(
+      {
+        event: "call_analyzed",
+        callId: "call_3",
+        personId: "p-stub",
+        disposition: "engaged",
+        optoutDetected: true,
+        callbackPreference: "weekday evenings",
+        leadNotesForBethany: "Asked about the annuity checkup.",
+      },
+      { resolveLead: async () => stubLead, writer },
+      new Date("2026-11-12T15:00:00.000Z")
+    );
+    expect(result).toMatchObject({ handled: true, disposition: "optout" });
+    expect(writer.updates[0]?.fields["Sequence Status"]).toBe("Stopped - Opt-out");
+    expect(writer.updates[0]?.fields["Opt-out Flag"]).toBe("Yes");
+    expect(writer.notes[0]?.content).toContain("Callback preference: weekday evenings");
+    expect(writer.notes[0]?.content).toContain("Notes for Bethany: Asked about the annuity checkup.");
+  });
+
+  it("booked / handoff flags fill in when the agent emitted no disposition string", async () => {
+    const writer = new MockFolkWriter();
+    const booked = await handleRetellCallEvent(
+      { event: "call_analyzed", callId: "call_4", personId: "p-stub", booked: true },
+      { resolveLead: async () => stubLead, writer },
+      new Date("2026-11-12T15:00:00.000Z")
+    );
+    expect(booked).toMatchObject({ handled: true, disposition: "booked" });
+    const handoff = await handleRetellCallEvent(
+      { event: "call_analyzed", callId: "call_5", personId: "p-stub", handoffRequested: true },
+      { resolveLead: async () => stubLead, writer },
+      new Date("2026-11-12T15:00:00.000Z")
+    );
+    expect(handoff).toMatchObject({ handled: true, disposition: "human_requested" });
+  });
 });
