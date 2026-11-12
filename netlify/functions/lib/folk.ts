@@ -25,6 +25,11 @@ export type FolkPerson = {
   firstName?: string;
   lastName?: string;
   groups?: Array<{ id: string; name?: string }>;
+  // Group-scoped custom fields as returned by the API:
+  // { [groupId]: { [fieldName]: value } } — value shape varies by field
+  // type, so consumers must unwrap defensively.
+  customFieldValues?: Record<string, Record<string, unknown>>;
+  createdAt?: string;
 };
 
 type FolkEnvelope<T> = { data?: T };
@@ -98,6 +103,37 @@ export async function folkUpdatePerson(
     return res.ok;
   } catch {
     return false;
+  }
+}
+
+export async function folkGetPersonById(id: string): Promise<FolkPerson | null> {
+  try {
+    const res = await fetch(`${FOLK_API_BASE}/people/${encodeURIComponent(id)}`, {
+      headers: folkHeaders(),
+    });
+    if (!res.ok) return null;
+    const payload = (await res.json()) as FolkEnvelope<FolkPerson>;
+    return payload.data ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** Read-only lookup by phone number (E.164 or as stored). Added for the
+ * outbound workflow's inbound-webhook handlers, which arrive carrying a
+ * phone number, not an email. Mirrors folkFindPersonByEmail. */
+export async function folkFindPersonByPhone(phone: string): Promise<FolkPerson | null> {
+  try {
+    const url = new URL(`${FOLK_API_BASE}/people`);
+    url.searchParams.set("filter[phones][eq]", phone.trim());
+    url.searchParams.set("limit", "1");
+    const res = await fetch(url, { headers: folkHeaders() });
+    if (!res.ok) return null;
+    const payload = (await res.json()) as FolkEnvelope<{ items?: FolkPerson[] }>;
+    const items = payload.data?.items;
+    return Array.isArray(items) ? items[0] ?? null : null;
+  } catch {
+    return null;
   }
 }
 
