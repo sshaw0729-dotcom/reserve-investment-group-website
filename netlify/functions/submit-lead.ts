@@ -60,6 +60,41 @@ const FUNNEL_OFFERS: Record<string, string> = {
   "medicare-one-pager": "Medicare One-Pager Download",
 };
 
+// §6.4 line values — the [line] token the Oct 22 SMS scripts fill from
+// the Folk Line field ("the worksheet they ran — auto & home / Medicare /
+// life / etc."). The exact string "Medicare" is load-bearing: §1.1
+// routing sends Medicare lines down the text + human path only, no AI
+// calls (§6.5). Keep these values in sync with the scripts file.
+const FUNNEL_LINES: Record<string, string> = {
+  "auto-home-insurance-review": "auto & home",
+  "term-life-review": "life",
+  "iul-conversation": "life",
+  "final-expense-review": "life",
+  "merchant-statement-review": "merchant",
+  "medicare-one-pager": "Medicare",
+};
+const QUOTE_LINES: Record<string, string> = {
+  "quote-auto": "auto & home",
+  "quote-home": "auto & home",
+  "quote-life": "life",
+  "quote-health": "Medicare",
+  "quote-condo": "auto & home",
+  "quote-motorcycle": "auto & home",
+  "quote-boat": "auto & home",
+  "quote-rv": "auto & home",
+};
+const AREA_LINES: Record<string, string> = {
+  medicare: "Medicare",
+  "life-insurance": "life",
+  "auto-home-insurance": "auto & home",
+  "merchant-services": "merchant",
+};
+
+function resolveLine(formId: string, areaOfInterest: string): string {
+  if (formId === CHECKUP_OPTIN_FORM_ID || formId === CHECKUP_APPLY_FORM_ID) return "annuity checkup";
+  return FUNNEL_LINES[formId] ?? QUOTE_LINES[formId] ?? AREA_LINES[areaOfInterest] ?? "general";
+}
+
 // Quote worksheets (/quote/*) — full worksheet detail is written to the
 // Folk note and the notification email (Ron's directive, 2026-10-19,
 // reversing the earlier routing-metadata-only design).
@@ -389,6 +424,19 @@ export const handler: Handler = async (event) => {
     let notificationDetailHeading: string | undefined;
     let notificationSubjectSuffix: string | undefined;
     const today = new Date().toISOString().slice(0, 10);
+    // §6.4 consent fields — written to the Folk record at submit, before
+    // any follow-up touch; they are the permanent consent proof file.
+    // Consent Status derives from the validated consent boolean, and
+    // validation above rejects every submission whose stamped checkbox
+    // was not checked, so a record can never be created as "Granted"
+    // without the checkbox.
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://reserveinvestmentgroup.com";
+    const consentFieldValues: Record<string, unknown> = {
+      "Consent Status": consent ? "Granted" : "Not given",
+      "Consent Timestamp": today,
+      "Consent Form URL": `${siteUrl}${pageSlug}`,
+      Line: resolveLine(formId, areaOfInterest),
+    };
     let customFieldValues: Record<string, Record<string, unknown>> | undefined;
     let noteBody: string;
 
@@ -401,6 +449,7 @@ export const handler: Handler = async (event) => {
 
       customFieldValues = {
         [FOLK_WEBSITE_LEADS_GROUP_ID]: {
+          ...consentFieldValues,
           "Lead Source": "Lead Magnet Download",
           "Offer Interest": magnet.title,
           "Landing Page Viewed": pageSlug,
@@ -416,6 +465,7 @@ export const handler: Handler = async (event) => {
       const detailSummary = formatFunnelDetails(funnelData);
       customFieldValues = {
         [FOLK_WEBSITE_LEADS_GROUP_ID]: {
+          ...consentFieldValues,
           "Lead Source": "Website Funnel",
           "Offer Interest": funnelOffer,
           "Landing Page Viewed": pageSlug,
@@ -429,6 +479,7 @@ export const handler: Handler = async (event) => {
       quoteDetailBlock = formatQuoteDetails(quoteData);
       customFieldValues = {
         [FOLK_WEBSITE_LEADS_GROUP_ID]: {
+          ...consentFieldValues,
           "Lead Source": "Website Quote Worksheet",
           "Offer Interest": quoteOffer,
           "Landing Page Viewed": pageSlug,
@@ -439,6 +490,7 @@ export const handler: Handler = async (event) => {
     } else if (isCheckupOptin) {
       customFieldValues = {
         [FOLK_WEBSITE_LEADS_GROUP_ID]: {
+          ...consentFieldValues,
           "Lead Source": "Website Annuity Checkup",
           "Offer Interest": CHECKUP_OFFER_TITLE,
           "Landing Page Viewed": pageSlug,
@@ -457,6 +509,7 @@ export const handler: Handler = async (event) => {
       notificationSubjectSuffix = ` — Annuity Checkup (Tier ${tier})`;
       customFieldValues = {
         [FOLK_WEBSITE_LEADS_GROUP_ID]: {
+          ...consentFieldValues,
           "Lead Source": "Website Annuity Checkup",
           "Offer Interest": CHECKUP_OFFER_TITLE,
           "Landing Page Viewed": pageSlug,
@@ -465,6 +518,9 @@ export const handler: Handler = async (event) => {
       };
       noteBody = `Website Annuity Checkup application submitted on ${today} from ${pageSlug}. Checkup tier: ${tier} (A = book now, DOSSIER before the call; B = booking offered, Bethany calls first if no booking in 48h; C = magnet + nurture only, no calendar access). Preferred contact method: ${preferredContactMethod}.\n\nFull application detail:\n${checkupDetails || "(no application fields completed)"}`;
     } else {
+      customFieldValues = {
+        [FOLK_WEBSITE_LEADS_GROUP_ID]: { ...consentFieldValues },
+      };
       noteBody = `Website form "${formId}" submitted on ${today} from ${pageSlug}. Area of interest: ${AREA_LABELS[areaOfInterest] ?? areaOfInterest ?? "not specified"}. Preferred contact method: ${preferredContactMethod}.`;
     }
 

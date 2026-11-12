@@ -151,6 +151,7 @@ export function LeadForm({ formId, pageSlug, areaOfInterestDefault, downloadHref
           <div className="form-field">
             <label htmlFor={`${formId}-phone`}>Phone (optional)</label>
             <input id={`${formId}-phone`} name="phone" type="tel" autoComplete="tel" />
+            <p className="form-microcopy">We reply fast — usually within minutes, between 8 AM and 9 PM ET.</p>
           </div>
 
           <div className="form-field">
@@ -182,7 +183,7 @@ export function LeadForm({ formId, pageSlug, areaOfInterestDefault, downloadHref
       <div className="form-field form-field-checkbox">
         <input id={`${formId}-consent`} name="consent" type="checkbox" aria-invalid={Boolean(errors.consent)} aria-describedby={errors.consent ? `${formId}-consent-error` : undefined} />
         <label htmlFor={`${formId}-consent`}>
-          I&apos;d like to be contacted about the services described on this page. See our <a href="/privacy/">Privacy Policy</a>.
+          Yes — call and text me about my request. I agree Reserve Investment Group may contact me at the phone number I provided — including calls using an AI-generated voice and text messages — about my inquiry and related services. Message and data rates may apply. Text STOP to end texts; tell us anytime to stop calls. My consent is not a condition of buying anything. See our <a href="/privacy/">Privacy Policy</a>.
         </label>
         {errors.consent && <span id={`${formId}-consent-error`} className="form-error">{errors.consent}</span>}
       </div>
