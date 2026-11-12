@@ -103,7 +103,7 @@ export const LIFE_BODY_HTML = `<div class="funnel-theme-control"><button aria-la
 <div class="field"><label for="temail">Email</label><input id="temail" name="email" required="" type="email"/></div>
 <div class="field"><label for="tphone">Phone</label><input id="tphone" name="phone" required="" type="tel"/></div>
 <p class="lead-form-privacy-notice">Do not submit medical records, Social Security numbers, or other sensitive information through this form.</p>
-<label class="field-check"><input name="consent" required="" type="checkbox"/> I agree to be contacted about this request. Consent is not a condition of purchase. See our <a href="/privacy/">Privacy Policy</a>.</label>
+<label class="field-check"><input name="consent" required="" type="checkbox"/> Yes — call and text me about my request. I agree Reserve Investment Group may contact me at the phone number I provided — including calls using an AI-generated voice and text messages — about my inquiry and related services. Message and data rates may apply. Text STOP to end texts; tell us anytime to stop calls. My consent is not a condition of buying anything. See our <a href="/privacy/">Privacy Policy</a>.</label>
 <div class="hero-actions" style="margin-top: var(--space-4);">
 <button class="btn btn-ghost" data-back="" type="button">← Back</button>
 <button class="btn btn-primary btn-full" type="submit">Request my personalized quote</button>
@@ -140,7 +140,7 @@ export const LIFE_BODY_HTML = `<div class="funnel-theme-control"><button aria-la
 <div class="field"><label for="iphone">Phone</label><input id="iphone" name="phone" required="" type="tel"/></div>
 <div class="field"><label for="igoal">What's the goal?</label><select id="igoal"><option>Understand policy cash value</option><option>Business succession / key person</option><option>Estate / legacy planning</option><option>Not sure yet</option></select></div>
 <p class="lead-form-privacy-notice">Do not submit medical records, account information, tax documents, or other sensitive information through this form.</p>
-<label class="field-check"><input name="consent" required="" type="checkbox"/> I agree to be contacted about this conversation. Consent is not a condition of purchase. See our <a href="/privacy/">Privacy Policy</a>.</label>
+<label class="field-check"><input name="consent" required="" type="checkbox"/> Yes — call and text me about my request. I agree Reserve Investment Group may contact me at the phone number I provided — including calls using an AI-generated voice and text messages — about my inquiry and related services. Message and data rates may apply. Text STOP to end texts; tell us anytime to stop calls. My consent is not a condition of buying anything. See our <a href="/privacy/">Privacy Policy</a>.</label>
 <button class="btn btn-primary btn-full" style="margin-top: var(--space-4);" type="submit">Request my session</button>
 </form>
 </div>
@@ -171,7 +171,7 @@ export const LIFE_BODY_HTML = `<div class="funnel-theme-control"><button aria-la
 <div class="field"><label for="feemail">Email</label><input id="feemail" name="email" required="" type="email"/></div>
 <div class="field"><label for="fephone">Phone</label><input id="fephone" name="phone" required="" type="tel"/></div>
 <p class="lead-form-privacy-notice">Do not submit medical records, Social Security numbers, or other sensitive information through this form.</p>
-<label class="field-check"><input name="consent" required="" type="checkbox"/> I agree to be contacted about this request. This is not a government-affiliated program. Consent is not a condition of purchase. See our <a href="/privacy/">Privacy Policy</a>.</label>
+<label class="field-check"><input name="consent" required="" type="checkbox"/> Yes — call and text me about my request. I agree Reserve Investment Group may contact me at the phone number I provided — including calls using an AI-generated voice and text messages — about my inquiry and related services. Message and data rates may apply. Text STOP to end texts; tell us anytime to stop calls. My consent is not a condition of buying anything. This is not a government-affiliated program. See our <a href="/privacy/">Privacy Policy</a>.</label>
 <div class="hero-actions" style="margin-top: var(--space-4);">
 <button class="btn btn-ghost" data-back="" type="button">← Back</button>
 <button class="btn btn-primary btn-full" type="submit">Request an eligibility review</button>

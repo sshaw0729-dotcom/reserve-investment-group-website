@@ -82,7 +82,7 @@ export const MERCHANT_BODY_HTML = `<div class="funnel-theme-control"><button ari
 <div class="field"><label for="bemail">Email</label><input id="bemail" name="email" required="" type="email"/></div>
 <div class="field"><label for="bphone">Phone</label><input id="bphone" name="phone" required="" type="tel"/></div>
 <p class="lead-form-privacy-notice">Do not upload or submit merchant statements, account numbers, tax documents, or other sensitive information here. Secure document transfer, if needed, will be arranged after initial contact.</p>
-<label class="field-check"><input name="consent" required="" type="checkbox"/> I agree to be contacted about this review. Consent is not a condition of purchase. See our <a href="/privacy/">Privacy Policy</a>.</label>
+<label class="field-check"><input name="consent" required="" type="checkbox"/> Yes — call and text me about my request. I agree Reserve Investment Group may contact me at the phone number I provided — including calls using an AI-generated voice and text messages — about my inquiry and related services. Message and data rates may apply. Text STOP to end texts; tell us anytime to stop calls. My consent is not a condition of buying anything. See our <a href="/privacy/">Privacy Policy</a>.</label>
 <button class="btn btn-primary btn-full" style="margin-top: var(--space-4);" type="submit">Request my statement review</button>
 </form>
 <div class="success-panel" hidden="" id="audit-success">
