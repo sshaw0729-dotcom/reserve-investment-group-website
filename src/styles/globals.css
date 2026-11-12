@@ -384,6 +384,11 @@ table {
 .form-field-checkbox { flex-direction: row; align-items: flex-start; gap: var(--space-2); }
 .form-field input, .form-field select { min-height: var(--touch-target-min); padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: var(--font-size-base); }
 .form-error { color: var(--color-error); font-size: var(--font-size-sm); }
+.form-microcopy { font-size: var(--font-size-sm); color: var(--color-text-muted); margin-top: var(--space-2); }
+/* Cloudflare Turnstile widget slot (spam gate, 2026-10-31). The
+   container only exists when the gate is configured; the min-height
+   reserves the widget's space so the submit button doesn't jump. */
+.form-turnstile { margin: var(--space-3, 12px) 0; min-height: 65px; }
 .form-success { color: var(--color-success); font-size: var(--font-size-lg); }
 
 /* Landing Page System (MARKETING-ECOSYSTEM-BRIEF.md, Section 1) */
