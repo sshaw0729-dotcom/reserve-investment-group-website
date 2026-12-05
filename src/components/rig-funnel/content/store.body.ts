@@ -1,4 +1,6 @@
-// RIG Store bodies — DRAFT, pending Ron's stamp. Do not deploy.
+// RIG Store bodies — copy and design stamped by Ron, Dec 5, 2026.
+// Not deployed: checkout slots below are placeholders until the Stripe
+// Payment Links are created.
 //
 // Direct-sales store for Reserve Investment Group. Every funnel surface
 // (QR codes, book inserts, mailers, lead magnets, social bios) points at
@@ -6,9 +8,11 @@
 // third-party storefront. Checkout is Stripe Payment Links: $0 upfront,
 // per-transaction percentage only, reached exclusively from these pages.
 //
-// STACK-AGNOSTIC BY DESIGN: this file is the copy source of truth. If the
-// site moves to Webflow, lift the HTML bodies and the checkout URLs below
-// verbatim — nothing here depends on Next.js.
+// Retail copy: Claude copy pass, Dec 5, 2026 (final version in
+// ~/workspace/goals/rig-ai-org-system/files/store-polish-pass-2026-12-05.md).
+// Design: warm premium bookshop treatment (cream #f7f3ec field, navy
+// #12233f, gold accent) scoped via .store-page in styles/funnel.css.
+// Product photography: ChatGPT image set, Dec 5, 2026 (public/store/).
 //
 // CHECKOUT LINK SLOTS: every buy button href comes from CHECKOUT below.
 // Each value is a PLACEHOLDER until the matching Stripe Payment Link is
@@ -34,6 +38,8 @@ export const BOOKINGS_URL =
 
 const THEME_TOGGLE = `<div class="funnel-theme-control"><button aria-label="Toggle light or dark mode" class="theme-toggle" id="theme-toggle" type="button"><svg fill="none" id="theme-icon" viewbox="0 0 16 16"><path d="M13.5 9.8A6 6 0 0 1 6.2 2.5a6 6 0 1 0 7.3 7.3z" fill="currentColor"></path></svg><span>Theme</span></button></div>`;
 
+const CHECK = `<svg fill="none" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>`;
+
 const STORE_NOTE = `<p class="compliance-note" style="max-width: 760px; margin: var(--space-8) auto 0;">Reserve Investment Group, Inc. · 1414 S. Green Rd Suite 105, South Euclid, OH 44121 · (216) 284-3615. Everything in this store is educational material published by Reserve Investment Group. Buying a book or workbook here does not create an advisory, agency, or client relationship, and nothing in these materials is legal, tax, financial, investment, or insurance advice for your specific situation. Secure checkout is handled by Stripe; Reserve Investment Group never sees or stores your full card number.</p>`;
 
 const MEDICARE_NOTE = `<p class="compliance-note" style="max-width: 760px; margin: var(--space-8) auto 0;">Educational information about how Medicare works — not a plan recommendation or enrollment guidance. Reserve Investment Group, Inc. is a private insurance agency and is not affiliated with the federal government or the federal Medicare program. Medicare plan availability, costs, and coverage vary by state and county and can change over time. Dollar figures in the workbook are CMS-published amounts for the year labeled; if a figure ever disagrees with Medicare.gov, Medicare.gov is right. For official information, visit Medicare.gov or call 1-800-MEDICARE (1-800-633-4227). Free, unbiased help is also available from OSHIIP, Ohio's State Health Insurance Assistance Program: 1-800-686-1578.</p>`;
@@ -41,43 +47,67 @@ const MEDICARE_NOTE = `<p class="compliance-note" style="max-width: 760px; margi
 /* ================= /store — index ================= */
 
 export const STORE_INDEX_BODY_HTML = `${THEME_TOGGLE}
-<section class="hero">
-<div class="container" style="max-width: 860px; text-align: center;">
+<section class="hero store-hero">
+<div class="container">
+<div class="hero-grid">
+<div class="hero-copy">
 <span class="badge">The Reserve Investment Group store</span>
-<h1 style="margin-block: var(--space-5) var(--space-6);">Plain-English workbooks, written by the people who answer our phones.</h1>
-<p class="lede">No storefront middlemen and no marketplace copies — everything here is sold by Reserve Investment Group, from this site, and delivered by us. Each book is an educational tool: it helps you organize what you have, understand what it means, and walk into your next conversation with your own numbers in hand.</p>
+<h1>Get your money house in order.</h1>
+<p class="lede">Plain-language tools for families and small business owners. Pull up a chair, grab a pen, and finally know where things stand.</p>
+<div class="hero-actions">
+<a class="btn btn-inverse btn-lg" href="#shelf">Shop the shelf</a>
+<a class="btn btn-lg" href="tel:2162843615" style="border: 1px solid var(--color-text-inverse); color: var(--color-text-inverse);">Call (216) 284-3615</a>
+</div>
+</div>
+<div class="hero-media"><img src="/store/store-hero.jpg" alt="The three RIG books on a table: If Something Happens to Me, Turning 65, and The Merchant Money Kit"></div>
+</div>
 </div>
 </section>
-<section style="padding-top: 0;">
+<div class="trust-strip">
 <div class="container">
+<span>${CHECK} Made in Cleveland, Ohio</span>
+<span>${CHECK} Digital editions emailed within one business day</span>
+<span>${CHECK} Print ships in 5 to 10 business days</span>
+<span>${CHECK} Secure checkout by Stripe</span>
+</div>
+</div>
+<section id="shelf" style="padding-top: var(--space-16);">
+<div class="container">
+<div class="section-header">
+<span class="eyebrow">Shop the shelf</span>
+<h2>Pick your tool. Three guides. Each one does one job well.</h2>
+</div>
 <div class="grid-3">
 <article class="path-card">
-<span class="badge">Family organization</span>
+<div class="card-img"><img src="/store/organizer-cover.jpg" alt="The If Something Happens to Me Family Emergency Organizer, a navy spiral-bound book with a gold house key design"></div>
+<span class="badge">For your family</span>
 <h3>"If Something Happens to Me"</h3>
-<p><strong>The Family Emergency Organizer.</strong> A fill-in book that puts your policies, accounts, people, and wishes in one place — written down by you, while there is time to do it calmly.</p>
+<p><strong>The Family Emergency Organizer.</strong> One binder with everything your family would need if you could not tell them yourself.</p>
 <ul>
-<li>Print edition (spiral-bound, write-in): $39.95</li>
+<li>Print edition: $39.95</li>
 <li>Fillable PDF edition: $24</li>
 <li>Print + PDF bundle: $49</li>
 </ul>
 <a class="btn btn-primary" href="/store/if-something-happens-to-me" style="margin-top: auto;">See the Organizer</a>
 </article>
 <article class="path-card">
-<span class="badge">Medicare education</span>
+<div class="card-img"><img src="/store/turning-65-cover.jpg" alt="Turning 65: The Medicare Decision Workbook, a cream book with large navy numerals"></div>
+<span class="badge">For turning 65</span>
 <h3>Turning 65: The Medicare Decision Workbook</h3>
-<p>The parts, the enrollment windows, the penalty traps, and the costs — with worksheets that let you decide on paper before you decide for real.</p>
+<p>Learn how Medicare works and how to think through your choice, at your own pace.</p>
 <ul>
-<li>Digital workbook (fillable PDF): $16.99</li>
+<li>Digital workbook (PDF): $16.99</li>
 <li>Education only — no plan picks, no steering</li>
 </ul>
 <a class="btn btn-primary" href="/store/turning-65-workbook" style="margin-top: auto;">See the workbook</a>
 </article>
 <article class="path-card">
-<span class="badge">For business owners</span>
+<div class="card-img"><img src="/store/merchant-kit-cover.jpg" alt="The Merchant Money Kit, a navy book with a gold card and receipt design"></div>
+<span class="badge">For your business</span>
 <h3>The Merchant Money Kit</h3>
-<p>A swipe-fee tracker and money log that teaches you to read your own processing statements and compute the one number that describes your business: your effective rate.</p>
+<p>Read your card processing statement line by line and see what you are actually paying.</p>
 <ul>
-<li>Digital kit (fillable PDF): $24.99</li>
+<li>Digital kit (PDF): $24.99</li>
 <li>Your statements, your numbers — no one else's</li>
 </ul>
 <a class="btn btn-primary" href="/store/merchant-money-kit" style="margin-top: auto;">See the kit</a>
@@ -86,6 +116,23 @@ export const STORE_INDEX_BODY_HTML = `${THEME_TOGGLE}
 </div>
 </section>
 <section class="section-surface">
+<div class="container" style="max-width: 960px;">
+<div class="section-header">
+<span class="eyebrow">Fulfillment</span>
+<h2>How it gets to you.</h2>
+</div>
+<div class="steps-row" style="grid-template-columns: repeat(3, 1fr);">
+<div class="step-item"><div class="step-num">1</div><p><strong>Pick your format.</strong> Print, PDF, or both — every edition is the same book inside.</p></div>
+<div class="step-item"><div class="step-num">2</div><p><strong>Digital arrives by email.</strong> PDF editions are emailed to you within one business day of your order.</p></div>
+<div class="step-item"><div class="step-num">3</div><p><strong>Print ships direct.</strong> Print copies are printed on demand and shipped to you in 5 to 10 business days.</p></div>
+</div>
+<p style="text-align: center; margin-top: var(--space-10);">Every purchase closes with an invitation to a free, no-obligation review with our team — bring the book, bring your questions. Buying never obligates you to book one.</p>
+<div class="hero-actions" style="justify-content: center;">
+<a class="btn btn-primary btn-lg" href="${BOOKINGS_URL}" target="_blank" rel="noopener noreferrer">Book a free review</a>
+</div>
+</div>
+</section>
+<section>
 <div class="container" style="max-width: 860px;">
 <div class="section-header">
 <span class="eyebrow">In the works</span>
@@ -111,14 +158,12 @@ export const STORE_INDEX_BODY_HTML = `${THEME_TOGGLE}
 </div>
 </div>
 </section>
-<section>
+<section class="section-surface">
 <div class="container" style="max-width: 760px; text-align: center;">
-<h2>Every purchase ends the same way: with an open door.</h2>
-<p>Each product closes with an invitation to a free, no-obligation review with our team — bring the book, bring your questions. Buying anything here never obligates you to book one, and booking one never obligates you to buy anything else.</p>
-<div class="hero-actions" style="justify-content: center;">
-<a class="btn btn-primary btn-lg" href="${BOOKINGS_URL}" target="_blank" rel="noopener noreferrer">Book a free review</a>
-<a class="btn btn-ghost btn-lg" href="tel:2162843615">Call (216) 284-3615</a>
-</div>
+<span class="eyebrow">Who we are</span>
+<h2 style="margin-block: var(--space-4) var(--space-6);">Made in Cleveland. Built to be used.</h2>
+<p>We are Reserve Investment Group, a Cleveland, Ohio company. We make plain-language tools for the moments when money gets real. A family emergency. A 65th birthday. A statement nobody can read. Plain words, start to finish.</p>
+<p style="margin-top: var(--space-6);">Questions about an order or a book? Email <a href="mailto:info@reserveinvestmentgroup.com"><strong>info@reserveinvestmentgroup.com</strong></a> or call <a href="tel:2162843615"><strong>(216) 284-3615</strong></a>.</p>
 ${STORE_NOTE}
 </div>
 </section>`;
@@ -127,42 +172,43 @@ ${STORE_NOTE}
 
 export const ORGANIZER_BODY_HTML = `${THEME_TOGGLE}
 <section class="hero">
-<div class="container" style="max-width: 860px;">
-<span class="badge">Family organization · Reserve Investment Group</span>
-<h1 style="margin-block: var(--space-5) var(--space-6);">"If Something Happens to Me"</h1>
-<p class="lede"><strong>The Family Emergency Organizer.</strong> Everything your family would need to find — your policies, your accounts, your people, your wishes — written down in one place, by you, while there's time to do it calmly.</p>
-<p>If something happened to you this week, the people you love would need answers fast: Which insurance policies exist, and where are they? Which accounts, at which banks? Who is the attorney, the accountant, the person to call first? For most families, those answers live in one person's memory. This book exists so they don't have to.</p>
+<div class="container">
+<div class="hero-grid">
+<div class="hero-copy">
+<span class="badge">For your family · Reserve Investment Group</span>
+<h1>Leave them a map, not a mystery.</h1>
+<p class="lede">In most families, one person handles the money. They know the accounts, the policies, and who to call. If that person is suddenly out of the picture, everyone else starts digging. This organizer fixes that. Fill it in one page at a time, and your family gets one place to look when it matters most.</p>
 <div class="hero-actions">
 <a class="btn btn-primary btn-lg" href="#buy">Get the Organizer</a>
 <a class="btn btn-ghost btn-lg" href="tel:2162843615">Call (216) 284-3615</a>
 </div>
 <p class="hero-microcopy">Education and organization only · Not a legal document · Secure checkout by Stripe</p>
 </div>
+<div class="product-media product-cover"><img src="/store/organizer-cover.jpg" alt="The If Something Happens to Me Family Emergency Organizer, a navy spiral-bound book with a gold house key design"></div>
+</div>
+</div>
 </section>
 <section style="padding-top: 0;">
-<div class="container" style="max-width: 860px;">
-<div class="section-header left">
-<span class="eyebrow">What's inside</span>
-<h2>119 pages of guided, fill-in structure</h2>
-<p>Work section by section, in pencil, at your own pace. Most families finish a section a month — a half-finished book is still the most useful document in the house.</p>
+<div class="container">
+<div class="grid-2" style="align-items: start;">
+<div>
+<div class="section-header left" style="margin-bottom: var(--space-8);">
+<span class="eyebrow">What is inside</span>
+<h2>Seven sections, one calm place for all of it</h2>
 </div>
-<div class="grid-2">
-<article class="card">
-<h3>Sections 1–2 · Coverage &amp; accounts</h3>
-<p>Records for every life, annuity, health, disability, and long-term care policy; employer coverage; bank and credit union accounts — with a "last four digits only" rule that keeps the book safe to keep at home.</p>
-</article>
-<article class="card">
-<h3>Sections 3–4 · Debts &amp; your business</h3>
-<p>What is owed, to whom, and what happens to it — plus a business continuation page for owners, so the plan for the business is written down too.</p>
-</article>
-<article class="card">
-<h3>Sections 5–6 · People &amp; papers</h3>
-<p>The contacts who matter (attorney, accountant, agents, clergy), where the originals of your will, deeds, and directives actually live, and a medications &amp; medical snapshot for the first responders and family who'd need it.</p>
-</article>
-<article class="card">
-<h3>The back of the book</h3>
-<p>A "Start Here" page for the family member holding the book, the first-48-hours checklist, a Protection Review prep checklist, a veterans page, and an Annual Update Log for the once-a-year walk-through that keeps the book current.</p>
-</article>
+<ul class="checklist">
+<li>${CHECK} Accounts at a glance</li>
+<li>${CHECK} Insurance policies</li>
+<li>${CHECK} Key contacts</li>
+<li>${CHECK} Bills and debts</li>
+<li>${CHECK} Document finder</li>
+<li>${CHECK} Digital life</li>
+<li>${CHECK} Your wishes</li>
+</ul>
+<p style="margin-top: var(--space-8);"><strong>Who it is for:</strong> The person who handles the money, and the people who would be lost without them.</p>
+<blockquote class="shelf-talker">One binder. Everything they would need to find.</blockquote>
+</div>
+<div class="product-media product-life"><img src="/store/organizer-lifestyle.jpg" alt="The Family Emergency Organizer open on a wooden table beside a cup of tea, glasses, and a gold pen"></div>
 </div>
 </div>
 </section>
@@ -180,36 +226,40 @@ export const ORGANIZER_BODY_HTML = `${THEME_TOGGLE}
 </div>
 </section>
 <section id="buy">
-<div class="container" style="max-width: 860px;">
+<div class="container" style="max-width: 1060px;">
 <div class="section-header">
 <span class="eyebrow">Choose your edition</span>
 <h2>One book, three ways to own it</h2>
-<p>Every edition is the same 119-page organizer. The PDF is personalized with your family's name and carries a pass-it-on code worth $10 off a copy for another family.</p>
+<p>Every edition is the same organizer inside. Pick the format that fits how your family works.</p>
 </div>
-<div class="grid-3">
-<article class="path-card">
-<h3>Print edition</h3>
-<p>Spiral-bound, lay-flat, made to be written in. Printed on demand and shipped to you.</p>
-<p><strong style="font-size: var(--text-xl); color: var(--color-text);">$39.95</strong></p>
-<a class="btn btn-primary btn-full" href="${CHECKOUT.organizerPrint}" data-checkout-slot="organizer-print">Buy the print edition — $39.95</a>
-<p class="hero-microcopy">Printed on demand — please allow 5–10 business days for printing and delivery.</p>
-</article>
-<article class="path-card">
-<h3>PDF edition</h3>
-<p>The fillable PDF twin — type into it, print pages as you need them, start today.</p>
-<p><strong style="font-size: var(--text-xl); color: var(--color-text);">$24</strong></p>
-<a class="btn btn-primary btn-full" href="${CHECKOUT.organizerPdf}" data-checkout-slot="organizer-pdf">Buy the PDF edition — $24</a>
-<p class="hero-microcopy">Delivered by email after checkout — see how delivery works on the confirmation page.</p>
-</article>
-<article class="path-card">
-<h3>Print + PDF bundle</h3>
-<p>The spiral book for the shelf and the fillable PDF for the desk — the edition most families choose.</p>
-<p><strong style="font-size: var(--text-xl); color: var(--color-text);">$49</strong></p>
-<a class="btn btn-primary btn-full" href="${CHECKOUT.organizerBundle}" data-checkout-slot="organizer-bundle">Buy the bundle — $49</a>
-<p class="hero-microcopy">PDF arrives by email; the print copy is printed on demand (5–10 business days).</p>
-</article>
+<div class="buybox" role="radiogroup" aria-label="Choose your edition">
+<label class="format-card">
+<input type="radio" name="organizer-format" value="print">
+<span class="format-head"><span class="format-dot"></span><span class="format-name">Print edition</span></span>
+<span class="format-price">$39.95</span>
+<p>The spiral-bound binder — lay-flat, made to be written in. Printed on demand and shipped to you.</p>
+<a class="btn btn-primary btn-full" href="${CHECKOUT.organizerPrint}" data-checkout-slot="organizer-print">Get the binder</a>
+<p class="hero-microcopy">Please allow 5 to 10 business days for printing and delivery.</p>
+</label>
+<label class="format-card">
+<input type="radio" name="organizer-format" value="pdf">
+<span class="format-head"><span class="format-dot"></span><span class="format-name">Fillable PDF edition</span></span>
+<span class="format-price">$24</span>
+<p>Type into it, print pages as you need them, start today.</p>
+<a class="btn btn-primary btn-full" href="${CHECKOUT.organizerPdf}" data-checkout-slot="organizer-pdf">Get the PDF</a>
+<p class="hero-microcopy">Delivered by email within one business day. What you type stays in your file. We never see it.</p>
+</label>
+<label class="format-card">
+<input type="radio" name="organizer-format" value="bundle" checked>
+<span class="format-head"><span class="format-dot"></span><span class="format-name">Print + PDF bundle</span></span>
+<span class="format-price">$49</span>
+<span class="format-save">$14.95 less than both separately</span>
+<p>The binder for the shelf and the fillable PDF for the desk — the edition most families choose.</p>
+<a class="btn btn-primary btn-full" href="${CHECKOUT.organizerBundle}" data-checkout-slot="organizer-bundle">Get both</a>
+<p class="hero-microcopy">PDF arrives by email within one business day; the print copy is printed on demand (5 to 10 business days).</p>
+</label>
 </div>
-<p class="hero-microcopy" style="text-align: center; margin-top: var(--space-6);">Secure checkout is handled by Stripe — the payment step opens on Stripe's secure page, and you return here when you're done. We never see or store your full card number.</p>
+<p class="hero-microcopy" style="text-align: center; margin-top: var(--space-6);">This organizer is not a will or a legal document. It works alongside the ones you have. Secure checkout is handled by Stripe — the payment step opens on Stripe's secure page, and you return here when you're done. We never see or store your full card number.</p>
 </div>
 </section>
 <section class="section-navy">
@@ -252,41 +302,42 @@ ${STORE_NOTE}
 
 export const TURNING65_WORKBOOK_BODY_HTML = `${THEME_TOGGLE}
 <section class="hero">
-<div class="container" style="max-width: 860px;">
-<span class="badge">Medicare education · Reserve Investment Group</span>
-<h1 style="margin-block: var(--space-5) var(--space-6);">Turning 65: The Medicare Decision Workbook</h1>
-<p class="lede">A fill-in guide to how Medicare works — the parts, the tradeoffs, the timeline, and the worksheets to decide on paper before you decide for real. <em>Medicare, translated.</em></p>
-<p>Medicare is not hard because the rules are secret. The rules are published. Medicare is hard because nobody hands you the whole picture at once, in plain English, with a place to write your own answers down. That is what this workbook is for. Read it with a pencil: almost every chapter ends in a worksheet built around your doctors, your prescriptions, and your dates.</p>
+<div class="container">
+<div class="hero-grid">
+<div class="hero-copy">
+<span class="badge">For turning 65 · Reserve Investment Group</span>
+<h1>Turning 65? Let us make Medicare make sense.</h1>
+<p class="lede">Medicare arrives with a lot of letters, dates, and mail. This workbook slows it all down. You will learn how the parts fit together, which deadlines matter, and what questions to ask. Then you will work through your own situation, on paper, at your own pace. It teaches. It does not pick a plan for you. That choice stays yours.</p>
 <div class="hero-actions">
 <a class="btn btn-primary btn-lg" href="#buy">Get the workbook — $16.99</a>
 <a class="btn btn-ghost btn-lg" href="tel:2162843615">Call (216) 284-3615</a>
 </div>
 <p class="hero-microcopy">Education only · No plan recommendations · Ohio-licensed agency #1293258</p>
 </div>
+<div class="product-media product-cover"><img src="/store/turning-65-cover.jpg" alt="Turning 65: The Medicare Decision Workbook, a cream book with large navy numerals"></div>
+</div>
+</div>
 </section>
 <section style="padding-top: 0;">
-<div class="container" style="max-width: 860px;">
-<div class="section-header left">
-<span class="eyebrow">Inside the workbook</span>
+<div class="container">
+<div class="grid-2" style="align-items: start;">
+<div>
+<div class="section-header left" style="margin-bottom: var(--space-8);">
+<span class="eyebrow">What is inside</span>
 <h2>Eleven chapters, one decision at a time</h2>
 </div>
-<div class="grid-2">
-<article class="card">
-<h3>The language &amp; the calendar</h3>
-<p>Parts A, B, C, and D in plain English; your personal 7-month Initial Enrollment Period; the General and Special Enrollment Periods; and the fall Annual Enrollment Period — with a worksheet that finds your exact window.</p>
-</article>
-<article class="card">
-<h3>The penalty traps</h3>
-<p>The Part B and Part D late-enrollment penalties, the Part A buy-in penalty, and the HSA collision for people still working — the mistakes that follow you, explained before they can happen to you.</p>
-</article>
-<article class="card">
-<h3>The two roads, side by side</h3>
-<p>Original Medicare and Medicare Advantage compared on the same facts, plus Medigap's standardized letters decoded and Part D's formulary game explained — so you can run your own doctors and prescriptions through both roads.</p>
-</article>
-<article class="card">
-<h3>Special situations &amp; the yearly habit</h3>
-<p>Working past 65, COBRA and retiree coverage, what Medicare costs (CMS-published figures, labeled by year), the help programs many people never hear about, and the annual review habit that keeps your choice current.</p>
-</article>
+<ul class="checklist">
+<li>${CHECK} Medicare in plain English (A/B/C/D)</li>
+<li>${CHECK} Two paths side by side</li>
+<li>${CHECK} Medigap basics</li>
+<li>${CHECK} Dates that matter (IEP, penalties)</li>
+<li>${CHECK} Still working at 65</li>
+<li>${CHECK} Your worksheets</li>
+<li>${CHECK} Your question list</li>
+</ul>
+<blockquote class="shelf-talker">Medicare, explained. The choice stays yours.</blockquote>
+</div>
+<div class="product-media product-life"><img src="/store/turning-65-lifestyle.jpg" alt="The Turning 65 workbook open to a worksheet page, a hand writing beside a tablet and a cup of coffee"></div>
 </div>
 </div>
 </section>
@@ -294,11 +345,16 @@ export const TURNING65_WORKBOOK_BODY_HTML = `${THEME_TOGGLE}
 <div class="container" style="max-width: 760px; text-align: center;">
 <span class="eyebrow">Digital workbook</span>
 <h2 style="margin-block: var(--space-4) var(--space-6);">$16.99 — delivered by email</h2>
-<p>The full fillable workbook, personalized for your household. Six of its core worksheets are the same ones our Turning 65 Club members start with — the workbook takes you the rest of the way, chapter by chapter.</p>
-<div class="hero-actions" style="justify-content: center;">
-<a class="btn btn-primary btn-lg" href="${CHECKOUT.turning65Workbook}" data-checkout-slot="turning65-workbook">Buy the Turning 65 Workbook — $16.99</a>
+<div class="buybox-single">
+<div class="format-card" style="cursor: default; text-align: left;">
+<span class="format-name">Digital PDF edition</span>
+<span class="format-price">$16.99</span>
+<p>The full workbook, delivered to the email you use at checkout. Read it with a pencil. Almost every chapter ends in a worksheet built around your doctors, your prescriptions, and your dates.</p>
+<a class="btn btn-primary btn-full" href="${CHECKOUT.turning65Workbook}" data-checkout-slot="turning65-workbook">Get the workbook</a>
+<p class="hero-microcopy">Secure checkout is handled by Stripe — the payment step opens on Stripe's secure page, and you return here when you're done. If your workbook hasn't arrived within one business day, call (216) 284-3615.</p>
 </div>
-<p class="hero-microcopy">Secure checkout is handled by Stripe — the payment step opens on Stripe's secure page, and you return here when you're done. Your workbook is delivered to your checkout email; if it hasn't arrived within one business day, call (216) 284-3615.</p>
+</div>
+<p class="compliance-note" style="max-width: 640px; margin: var(--space-6) auto 0; text-align: center;">This workbook is for education only. It does not recommend, sell, or enroll you in any Medicare plan. For official information, visit Medicare.gov or call 1-800-MEDICARE. Not connected with or endorsed by the U.S. government or the federal Medicare program.</p>
 </div>
 </section>
 <section class="section-navy">
@@ -337,42 +393,42 @@ ${STORE_NOTE}
 
 export const MERCHANT_KIT_BODY_HTML = `${THEME_TOGGLE}
 <section class="hero">
-<div class="container" style="max-width: 860px;">
-<span class="badge">For business owners · Reserve Investment Group</span>
-<h1 style="margin-block: var(--space-5) var(--space-6);">The Merchant Money Kit</h1>
-<p class="lede"><strong>Swipe-Fee Tracker &amp; Small Business Money Log.</strong> Understand what card acceptance really costs your business — in plain English, with your own numbers.</p>
-<p>Most owners can find the total their processor took last month. Far fewer can answer three simple questions about it: How much went to the banks and card networks, where no processor can change the price? How much was the processor's own markup? And how much was fees you do not recognize — and have never had explained? This kit teaches you to answer all three from your own statements.</p>
-<p>It does not quote you a rate, and it does not promise you will pay less with anyone, including us. It teaches you to read your statement the way an auditor reads it — bucket by bucket, line by line — until your real number comes into focus.</p>
+<div class="container">
+<div class="hero-grid">
+<div class="hero-copy">
+<span class="badge">For your business · Reserve Investment Group</span>
+<h1>Your processing statement, finally in plain English.</h1>
+<p class="lede">Card processing statements are long, crowded, and full of codes. It is easy to glance at the total and move on. This kit walks you through yours, line by line. You will learn what each fee is, who charges it, and how to work out what you pay in total. Then you will know exactly what to ask your processor.</p>
 <div class="hero-actions">
 <a class="btn btn-primary btn-lg" href="#buy">Get the kit — $24.99</a>
 <a class="btn btn-ghost btn-lg" href="tel:2162843615">Call (216) 284-3615</a>
 </div>
 <p class="hero-microcopy">Education, not advice · Math, not promises · Bring your last three statements</p>
 </div>
+<div class="product-media product-cover"><img src="/store/merchant-kit-cover.jpg" alt="The Merchant Money Kit, a navy book with a gold card and receipt design"></div>
+</div>
+</div>
 </section>
 <section style="padding-top: 0;">
-<div class="container" style="max-width: 860px;">
-<div class="section-header left">
-<span class="eyebrow">How the kit works</span>
+<div class="container">
+<div class="grid-2" style="align-items: start;">
+<div>
+<div class="section-header left" style="margin-bottom: var(--space-8);">
+<span class="eyebrow">What is inside</span>
 <h2>Seven chapters, two worksheets, one real number</h2>
 </div>
-<div class="grid-2">
-<article class="card">
-<h3>Chapters 1–2 · The map</h3>
-<p>Where the money goes in every card transaction — the three buckets — and the three ways you're charged: interchange-plus, tiered, and flat-rate, and what each reveals or hides.</p>
-</article>
-<article class="card">
-<h3>Chapter 3 + Worksheet A · Statement Decoder</h3>
-<p>A guided tour of a processing statement, section by section — then you transcribe your own statement into plain buckets, with a questions list to carry into any processor conversation.</p>
-</article>
-<article class="card">
-<h3>Chapter 4 + Worksheet B · Your effective rate</h3>
-<p>The single most useful number in the kit — your effective rate — and a twelve-month log that turns it into a habit, so you can see drift, seasonality, and change with your own eyes.</p>
-</article>
-<article class="card">
-<h3>Chapters 5–7 · Questions &amp; the honest chapters</h3>
-<p>Eight red flags framed as questions, with what a straight answer sounds like; surcharging and cash discounts explained honestly, with no recommendation; and what a real cost review examines — so you can tell the difference wherever you have that conversation.</p>
-</article>
+<ul class="checklist">
+<li>${CHECK} Statement map</li>
+<li>${CHECK} Fee glossary</li>
+<li>${CHECK} Pricing models explained</li>
+<li>${CHECK} Effective rate worksheet</li>
+<li>${CHECK} Fees worth a closer look</li>
+<li>${CHECK} Questions for your processor</li>
+<li>${CHECK} Month-to-month tracker</li>
+</ul>
+<blockquote class="shelf-talker">Read the statement. Know your number.</blockquote>
+</div>
+<div class="product-media product-life"><img src="/store/merchant-kit-lifestyle.jpg" alt="The Merchant Money Kit open on a shop counter beside a card terminal, a hand writing on a worksheet"></div>
 </div>
 </div>
 </section>
@@ -380,11 +436,16 @@ export const MERCHANT_KIT_BODY_HTML = `${THEME_TOGGLE}
 <div class="container" style="max-width: 760px; text-align: center;">
 <span class="eyebrow">Digital kit</span>
 <h2 style="margin-block: var(--space-4) var(--space-6);">$24.99 — delivered by email</h2>
-<p>The full kit as a fillable PDF: chapters, the Statement Decoder, and the twelve-month Effective Rate log. Work it with your last three statements and a pen.</p>
-<div class="hero-actions" style="justify-content: center;">
-<a class="btn btn-primary btn-lg" href="${CHECKOUT.merchantMoneyKit}" data-checkout-slot="merchant-money-kit">Buy the Merchant Money Kit — $24.99</a>
+<div class="buybox-single">
+<div class="format-card" style="cursor: default; text-align: left;">
+<span class="format-name">Digital PDF edition</span>
+<span class="format-price">$24.99</span>
+<p>The full kit, delivered to the email you use at checkout: chapters, the Statement Decoder worksheet, and the twelve-month Effective Rate log. Work it with your last three statements and a pen.</p>
+<a class="btn btn-primary btn-full" href="${CHECKOUT.merchantMoneyKit}" data-checkout-slot="merchant-money-kit">Get the kit</a>
+<p class="hero-microcopy">Secure checkout is handled by Stripe — the payment step opens on Stripe's secure page, and you return here when you're done. If your kit hasn't arrived within one business day, call (216) 284-3615.</p>
 </div>
-<p class="hero-microcopy">Secure checkout is handled by Stripe — the payment step opens on Stripe's secure page, and you return here when you're done. Your kit is delivered to your checkout email; if it hasn't arrived within one business day, call (216) 284-3615.</p>
+</div>
+<p class="compliance-note" style="max-width: 640px; margin: var(--space-6) auto 0; text-align: center;">The Merchant Money Kit is an educational guide. It helps you read and understand your statement. It does not promise savings, lower rates, or any particular result.</p>
 </div>
 </section>
 <section class="section-navy">

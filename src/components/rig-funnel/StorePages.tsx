@@ -13,7 +13,9 @@ import {
 } from "./content/store.body";
 
 /**
- * RIG Store pages — DRAFT, pending Ron's stamp. Do not deploy.
+ * RIG Store pages — copy and design stamped by Ron, Dec 5, 2026.
+ * Not deployed: checkout slots are placeholders until the Stripe
+ * Payment Links land (see CHECKOUT in content/store.body.ts).
  *
  * Direct sales only: every funnel surface points at these routes on
  * reserveinvestmentgroup.com. Buy buttons are Stripe Payment Links whose
@@ -30,7 +32,7 @@ function StoreShell({ html }: { html: string }) {
   return (
     <div
       ref={rootRef}
-      className="rig-funnel-page"
+      className="rig-funnel-page store-page"
       data-theme="light"
       dangerouslySetInnerHTML={{ __html: html }}
     />

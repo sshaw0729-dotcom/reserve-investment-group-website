@@ -470,3 +470,102 @@
   .rig-funnel-page .grid-4 { grid-template-columns: repeat(2, 1fr); }
 
 }
+
+/* ============ RIG Store treatment (store pages only) ============
+   Warm premium bookshop, applied on top of the funnel system via the
+   .store-page scope (StorePages.tsx): cream field #f7f3ec, white cards,
+   navy #12233f structure, gold accent only. Playfair Display headings +
+   Inter body come from the shared funnel tokens. */
+
+.rig-funnel-page.store-page, .rig-funnel-page.store-page[data-theme="light"] { --color-bg: #f7f3ec;
+  --color-surface: #f7f3ec;
+  --color-surface-2: #ffffff;
+  --color-border: #e7dfcc;
+  --color-divider: #e7dfcc; }
+
+/* Navy store hero (index) */
+.rig-funnel-page .store-hero { background: var(--color-navy); color: var(--color-text-inverse); }
+
+.rig-funnel-page .store-hero h1 { color: var(--color-text-inverse); }
+
+.rig-funnel-page .store-hero p, .rig-funnel-page .store-hero .lede { color: color-mix(in srgb, var(--color-text-inverse) 82%, transparent); }
+
+.rig-funnel-page .store-hero .badge { background: rgba(185, 150, 77, 0.22); color: #ecd9b4; }
+
+.rig-funnel-page .store-hero .hero-media { aspect-ratio: 16/9; }
+
+/* Claim-free factual trust strip */
+.rig-funnel-page .trust-strip { background: var(--color-surface-2); border-bottom: 1px solid var(--color-border); padding-block: var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted); }
+
+.rig-funnel-page .trust-strip .container { display: flex; align-items: center; justify-content: center; gap: var(--space-6) var(--space-8); flex-wrap: wrap; text-align: center; }
+
+.rig-funnel-page .trust-strip span { display: inline-flex; align-items: center; gap: var(--space-2); }
+
+.rig-funnel-page .trust-strip svg { width: 15px; height: 15px; color: var(--color-success); flex-shrink: 0; }
+
+/* Product photography */
+.rig-funnel-page .product-media { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
+
+.rig-funnel-page .product-media img { width: 100%; height: 100%; object-fit: cover; }
+
+.rig-funnel-page .product-cover { aspect-ratio: 4/5; }
+
+.rig-funnel-page .product-life { aspect-ratio: 3/2; }
+
+/* Shelf talker — the one-line pull quote on each product page */
+.rig-funnel-page .shelf-talker { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.3; color: var(--color-text); border-left: 3px solid var(--color-primary); padding-left: var(--space-6); margin-block: var(--space-8); }
+
+/* What's-inside checklist */
+.rig-funnel-page .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-8); }
+
+.rig-funnel-page .checklist li { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--text-base); color: var(--color-text); padding-block: var(--space-2); border-bottom: 1px solid var(--color-border); }
+
+.rig-funnel-page .checklist li svg { width: 17px; height: 17px; color: var(--color-success); flex-shrink: 0; margin-top: 4px; }
+
+@media (max-width: 860px) {
+
+  .rig-funnel-page .checklist { grid-template-columns: 1fr; }
+
+}
+
+/* Product card image (store index) */
+.rig-funnel-page .path-card .card-img { margin: calc(-1 * var(--space-8)) calc(-1 * var(--space-8)) 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; overflow: hidden; aspect-ratio: 4/3; }
+
+.rig-funnel-page .path-card .card-img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Buy box — format selector cards */
+.rig-funnel-page .buybox { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+
+.rig-funnel-page .buybox-single { max-width: 520px; margin-inline: auto; }
+
+.rig-funnel-page .format-card { position: relative; display: flex; flex-direction: column; gap: var(--space-3); background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-8); cursor: pointer; transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.25s var(--ease); }
+
+.rig-funnel-page .format-card:hover { border-color: var(--color-primary); box-shadow: var(--shadow-md); }
+
+.rig-funnel-page .format-card:has(input:checked) { border-color: var(--color-primary); box-shadow: var(--shadow-md); background: color-mix(in srgb, var(--color-primary-highlight) 45%, var(--color-surface-2)); }
+
+.rig-funnel-page .format-card input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+.rig-funnel-page .format-card input:focus-visible ~ .format-dot { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+.rig-funnel-page .format-dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--color-border); flex-shrink: 0; position: relative; }
+
+.rig-funnel-page .format-card:has(input:checked) .format-dot { border-color: var(--color-primary); }
+
+.rig-funnel-page .format-card:has(input:checked) .format-dot::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--color-primary); }
+
+.rig-funnel-page .format-head { display: flex; align-items: center; gap: var(--space-3); }
+
+.rig-funnel-page .format-name { font-weight: 600; color: var(--color-text); font-size: var(--text-base); }
+
+.rig-funnel-page .format-price { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-text); line-height: 1; }
+
+.rig-funnel-page .format-save { font-size: var(--text-xs); font-weight: 600; color: var(--color-success); }
+
+.rig-funnel-page .format-card .btn { margin-top: auto; }
+
+@media (max-width: 860px) {
+
+  .rig-funnel-page .buybox { grid-template-columns: 1fr; }
+
+}
