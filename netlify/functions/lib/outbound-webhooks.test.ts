@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createHmac } from "node:crypto";
 import type { HandlerContext, HandlerEvent } from "@netlify/functions";
-import { handler as folkWebhookHandler, verifyFolkWebhookSignature } from "./outbound-folk-webhook";
-import { handleQuoInbound } from "./outbound-quo-webhook";
-import { handleRetellCallEvent } from "./outbound-retell-webhook";
-import { MockFolkWriter } from "./lib/outbound-folk-writer";
-import { FOLK_WEBSITE_LEADS_GROUP_ID } from "./lib/folk";
-import type { SequenceLead } from "./lib/outbound-engine";
+import { handler as folkWebhookHandler, verifyFolkWebhookSignature } from "../outbound-folk-webhook";
+import { handleQuoInbound } from "../outbound-quo-webhook";
+import { handleRetellCallEvent } from "../outbound-retell-webhook";
+import { MockFolkWriter } from "./outbound-folk-writer";
+import { FOLK_WEBSITE_LEADS_GROUP_ID } from "./folk";
+import type { SequenceLead } from "./outbound-engine";
 
 // Handler-shape proof: signature verification for the Folk receiver,
 // and the stop-rule wiring of the Quo / Retell handlers against a mock
