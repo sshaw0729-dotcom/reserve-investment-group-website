@@ -7,10 +7,10 @@ import {
   processIntakeLead,
   sourceLabelFor,
   type IntakeDeps,
-} from "./lib/outbound-intake";
-import { handler as intakeHandler } from "./lead-intake";
-import type { FolkPerson } from "./lib/folk";
-import type { RetellCallResult } from "./lib/outbound-retell";
+} from "./outbound-intake";
+import { handler as intakeHandler } from "../lead-intake";
+import type { FolkPerson } from "./folk";
+import type { RetellCallResult } from "./outbound-retell";
 
 // Intake gates + source traceability. All deps are fakes: no network,
 // no Folk, no Retell. The call leg is asserted through the injected

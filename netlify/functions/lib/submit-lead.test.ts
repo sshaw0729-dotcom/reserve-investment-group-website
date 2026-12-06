@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { HandlerContext, HandlerEvent } from "@netlify/functions";
-import { handler } from "./submit-lead";
-import { FOLK_WEBSITE_LEADS_GROUP_ID } from "./lib/folk";
+import { handler } from "../submit-lead";
+import { FOLK_WEBSITE_LEADS_GROUP_ID } from "./folk";
 
 // §6.4 consent-field writes (outbound follow-up workflow spec). The Folk
 // API is stubbed at the fetch layer, following lib/turnstile.test.ts:
