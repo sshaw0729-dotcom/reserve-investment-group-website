@@ -42,7 +42,6 @@ export const handler: Handler = async (event) => {
   if (event.httpMethod === "GET") {
     return {
       statusCode: 200,
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ok: true,
         function: "lead-intake",
@@ -96,7 +95,6 @@ export const handler: Handler = async (event) => {
     });
     return {
       statusCode: 200,
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ok: true, ...result }),
     };
   } catch (err) {
