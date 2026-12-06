@@ -240,7 +240,7 @@ export const QUOTE_AUTO_BODY_HTML = `<div class="funnel-theme-control"><button a
 <div class="field"><label for="qemail">Email</label><input id="qemail" name="email" required="" type="email"/></div>
 <div class="field"><label for="qphone">Phone</label><input id="qphone" name="phone" type="tel"/></div>
 <p class="lead-form-privacy-notice">This worksheet asks for dates of birth and driver's license details because carriers require them to prepare an accurate quote. Never enter a Social Security number — we will never ask for one here. Your information is used only to prepare your quote.</p>
-<label class="field-check"><input name="consent" required="" type="checkbox"/> I agree to be contacted by phone, text, or email about this quote request. Consent is not a condition of purchase. Message/data rates may apply. See our <a href="/privacy/">Privacy Policy</a>.</label>
+<label class="field-check"><input name="consent" required="" type="checkbox"/> Yes — call and text me about my request. I agree Reserve Investment Group may contact me at the phone number I provided — including calls using an AI-generated voice and text messages — about my inquiry and related services. Message and data rates may apply. Text STOP to end texts; tell us anytime to stop calls. My consent is not a condition of buying anything. See our <a href="/privacy/">Privacy Policy</a>.</label>
 <div class="hero-actions" style="margin-top: var(--space-4);">
 <button class="btn btn-ghost" data-back="" type="button">← Back</button>
 <button class="btn btn-primary btn-full" type="submit">Send my auto worksheet</button>
@@ -383,7 +383,7 @@ export const QUOTE_HOME_BODY_HTML = `<div class="funnel-theme-control"><button a
 <div class="field"><label for="qemail">Email</label><input id="qemail" name="email" required="" type="email"/></div>
 <div class="field"><label for="qphone">Phone</label><input id="qphone" name="phone" type="tel"/></div>
 <p class="lead-form-privacy-notice">This worksheet asks for dates of birth and driver's license details because carriers require them to prepare an accurate quote. Never enter a Social Security number — we will never ask for one here. Your information is used only to prepare your quote.</p>
-<label class="field-check"><input name="consent" required="" type="checkbox"/> I agree to be contacted by phone, text, or email about this quote request. Consent is not a condition of purchase. Message/data rates may apply. See our <a href="/privacy/">Privacy Policy</a>.</label>
+<label class="field-check"><input name="consent" required="" type="checkbox"/> Yes — call and text me about my request. I agree Reserve Investment Group may contact me at the phone number I provided — including calls using an AI-generated voice and text messages — about my inquiry and related services. Message and data rates may apply. Text STOP to end texts; tell us anytime to stop calls. My consent is not a condition of buying anything. See our <a href="/privacy/">Privacy Policy</a>.</label>
 <div class="hero-actions" style="margin-top: var(--space-4);">
 <button class="btn btn-ghost" data-back="" type="button">← Back</button>
 <button class="btn btn-primary btn-full" type="submit">Send my home worksheet</button>
@@ -551,7 +551,7 @@ export const QUOTE_LIFE_BODY_HTML = `<div class="funnel-theme-control"><button a
 <div class="field"><label for="qemail">Email</label><input id="qemail" name="email" required="" type="email"/></div>
 <div class="field"><label for="qphone">Phone</label><input id="qphone" name="phone" type="tel"/></div>
 <p class="lead-form-privacy-notice">Health answers are used only to place you with the right insurer and rate class. Final rates are set by the insurer after underwriting, which may include a medical exam or records review. Never enter a Social Security number — we will never ask for one here.</p>
-<label class="field-check"><input name="consent" required="" type="checkbox"/> I agree to be contacted by phone, text, or email about this quote request. Consent is not a condition of purchase. Message/data rates may apply. See our <a href="/privacy/">Privacy Policy</a>.</label>
+<label class="field-check"><input name="consent" required="" type="checkbox"/> Yes — call and text me about my request. I agree Reserve Investment Group may contact me at the phone number I provided — including calls using an AI-generated voice and text messages — about my inquiry and related services. Message and data rates may apply. Text STOP to end texts; tell us anytime to stop calls. My consent is not a condition of buying anything. See our <a href="/privacy/">Privacy Policy</a>.</label>
 <div class="hero-actions" style="margin-top: var(--space-4);">
 <button class="btn btn-ghost" data-back="" type="button">← Back</button>
 <button class="btn btn-primary btn-full" type="submit">Send my life worksheet</button>
@@ -639,7 +639,7 @@ export const QUOTE_HEALTH_BODY_HTML = `<div class="funnel-theme-control"><button
 <div class="field"><label for="qemail">Email</label><input id="qemail" name="email" required="" type="email"/></div>
 <div class="field"><label for="qphone">Phone</label><input id="qphone" name="phone" type="tel"/></div>
 <p class="lead-form-privacy-notice">List medication names only. Do not submit medical records, Social Security numbers, account documents, or other sensitive information through this form. Your information is used only to prepare for your review.</p>
-<label class="field-check"><input name="consent" required="" type="checkbox"/> I agree to be contacted by phone, text, or email about this quote request. Consent is not a condition of purchase. Message/data rates may apply. See our <a href="/privacy/">Privacy Policy</a>.</label>
+<label class="field-check"><input name="consent" required="" type="checkbox"/> Yes — call and text me about my request. I agree Reserve Investment Group may contact me at the phone number I provided — including calls using an AI-generated voice and text messages — about my inquiry and related services. Message and data rates may apply. Text STOP to end texts; tell us anytime to stop calls. My consent is not a condition of buying anything. See our <a href="/privacy/">Privacy Policy</a>.</label>
 <div class="hero-actions" style="margin-top: var(--space-4);">
 <button class="btn btn-ghost" data-back="" type="button">← Back</button>
 <button class="btn btn-primary btn-full" type="submit">Send my health worksheet</button>
@@ -768,7 +768,7 @@ export const QUOTE_CONDO_BODY_HTML = `<div class="funnel-theme-control"><button 
 <div class="field"><label for="qemail">Email</label><input id="qemail" name="email" required="" type="email"/></div>
 <div class="field"><label for="qphone">Phone</label><input id="qphone" name="phone" type="tel"/></div>
 <p class="lead-form-privacy-notice">This worksheet asks for dates of birth and driver's license details because carriers require them to prepare an accurate quote. Never enter a Social Security number — we will never ask for one here. Your information is used only to prepare your quote.</p>
-<label class="field-check"><input name="consent" required="" type="checkbox"/> I agree to be contacted by phone, text, or email about this quote request. Consent is not a condition of purchase. Message/data rates may apply. See our <a href="/privacy/">Privacy Policy</a>.</label>
+<label class="field-check"><input name="consent" required="" type="checkbox"/> Yes — call and text me about my request. I agree Reserve Investment Group may contact me at the phone number I provided — including calls using an AI-generated voice and text messages — about my inquiry and related services. Message and data rates may apply. Text STOP to end texts; tell us anytime to stop calls. My consent is not a condition of buying anything. See our <a href="/privacy/">Privacy Policy</a>.</label>
 <div class="hero-actions" style="margin-top: var(--space-4);">
 <button class="btn btn-ghost" data-back="" type="button">← Back</button>
 <button class="btn btn-primary btn-full" type="submit">Send my condo worksheet</button>
@@ -900,7 +900,7 @@ export const QUOTE_MOTORCYCLE_BODY_HTML = `<div class="funnel-theme-control"><bu
 <div class="field"><label for="qemail">Email</label><input id="qemail" name="email" required="" type="email"/></div>
 <div class="field"><label for="qphone">Phone</label><input id="qphone" name="phone" type="tel"/></div>
 <p class="lead-form-privacy-notice">This worksheet asks for dates of birth and driver's license details because carriers require them to prepare an accurate quote. Never enter a Social Security number — we will never ask for one here. Your information is used only to prepare your quote.</p>
-<label class="field-check"><input name="consent" required="" type="checkbox"/> I agree to be contacted by phone, text, or email about this quote request. Consent is not a condition of purchase. Message/data rates may apply. See our <a href="/privacy/">Privacy Policy</a>.</label>
+<label class="field-check"><input name="consent" required="" type="checkbox"/> Yes — call and text me about my request. I agree Reserve Investment Group may contact me at the phone number I provided — including calls using an AI-generated voice and text messages — about my inquiry and related services. Message and data rates may apply. Text STOP to end texts; tell us anytime to stop calls. My consent is not a condition of buying anything. See our <a href="/privacy/">Privacy Policy</a>.</label>
 <div class="hero-actions" style="margin-top: var(--space-4);">
 <button class="btn btn-ghost" data-back="" type="button">← Back</button>
 <button class="btn btn-primary btn-full" type="submit">Send my motorcycle worksheet</button>
@@ -1040,7 +1040,7 @@ export const QUOTE_BOAT_BODY_HTML = `<div class="funnel-theme-control"><button a
 <div class="field"><label for="qemail">Email</label><input id="qemail" name="email" required="" type="email"/></div>
 <div class="field"><label for="qphone">Phone</label><input id="qphone" name="phone" type="tel"/></div>
 <p class="lead-form-privacy-notice">This worksheet asks for dates of birth and driver's license details because carriers require them to prepare an accurate quote. Never enter a Social Security number — we will never ask for one here. Your information is used only to prepare your quote.</p>
-<label class="field-check"><input name="consent" required="" type="checkbox"/> I agree to be contacted by phone, text, or email about this quote request. Consent is not a condition of purchase. Message/data rates may apply. See our <a href="/privacy/">Privacy Policy</a>.</label>
+<label class="field-check"><input name="consent" required="" type="checkbox"/> Yes — call and text me about my request. I agree Reserve Investment Group may contact me at the phone number I provided — including calls using an AI-generated voice and text messages — about my inquiry and related services. Message and data rates may apply. Text STOP to end texts; tell us anytime to stop calls. My consent is not a condition of buying anything. See our <a href="/privacy/">Privacy Policy</a>.</label>
 <div class="hero-actions" style="margin-top: var(--space-4);">
 <button class="btn btn-ghost" data-back="" type="button">← Back</button>
 <button class="btn btn-primary btn-full" type="submit">Send my boat worksheet</button>
@@ -1174,7 +1174,7 @@ export const QUOTE_RV_BODY_HTML = `<div class="funnel-theme-control"><button ari
 <div class="field"><label for="qemail">Email</label><input id="qemail" name="email" required="" type="email"/></div>
 <div class="field"><label for="qphone">Phone</label><input id="qphone" name="phone" type="tel"/></div>
 <p class="lead-form-privacy-notice">This worksheet asks for dates of birth and driver's license details because carriers require them to prepare an accurate quote. Never enter a Social Security number — we will never ask for one here. Your information is used only to prepare your quote.</p>
-<label class="field-check"><input name="consent" required="" type="checkbox"/> I agree to be contacted by phone, text, or email about this quote request. Consent is not a condition of purchase. Message/data rates may apply. See our <a href="/privacy/">Privacy Policy</a>.</label>
+<label class="field-check"><input name="consent" required="" type="checkbox"/> Yes — call and text me about my request. I agree Reserve Investment Group may contact me at the phone number I provided — including calls using an AI-generated voice and text messages — about my inquiry and related services. Message and data rates may apply. Text STOP to end texts; tell us anytime to stop calls. My consent is not a condition of buying anything. See our <a href="/privacy/">Privacy Policy</a>.</label>
 <div class="hero-actions" style="margin-top: var(--space-4);">
 <button class="btn btn-ghost" data-back="" type="button">← Back</button>
 <button class="btn btn-primary btn-full" type="submit">Send my RV worksheet</button>

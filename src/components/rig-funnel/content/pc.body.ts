@@ -128,7 +128,7 @@ export const PC_BODY_HTML = `<div class="funnel-theme-control"><button aria-labe
 <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" required="" type="tel"/></div>
 <div class="field"><label for="email">Email</label><input id="email" name="email" required="" type="email"/></div>
 <p class="lead-form-privacy-notice">Do not submit Social Security numbers, account numbers, policy documents, or other sensitive information through this form.</p>
-<label class="field-check"><input name="consent" required="" type="checkbox"/> I agree to be contacted by phone, text, or email about this request. Consent is not a condition of purchase. Message/data rates may apply. See our <a href="/privacy/">Privacy Policy</a>.</label>
+<label class="field-check"><input name="consent" required="" type="checkbox"/> Yes — call and text me about my request. I agree Reserve Investment Group may contact me at the phone number I provided — including calls using an AI-generated voice and text messages — about my inquiry and related services. Message and data rates may apply. Text STOP to end texts; tell us anytime to stop calls. My consent is not a condition of buying anything. See our <a href="/privacy/">Privacy Policy</a>.</label>
 <div class="hero-actions" style="margin-top: var(--space-4);">
 <button class="btn btn-ghost" data-back="" type="button">← Back</button>
 <button class="btn btn-primary btn-full" type="submit">Request my coverage review</button>

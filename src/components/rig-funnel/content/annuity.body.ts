@@ -78,7 +78,7 @@ export const ANNUITY_LANDING_BODY_HTML = `${THEME_CONTROL}
 </div>
 <div class="field"><label for="aemail">Email</label><input id="aemail" name="email" required="" type="email"/></div>
 <div class="field"><label for="aphone">Mobile phone</label><input id="aphone" name="phone" required="" type="tel"/></div>
-<label class="field-check"><input name="consent" required="" type="checkbox"/> Text me at this mobile number and contact me by phone or email about the Annuity Owner&#x27;s Checkup. Consent is not a condition of purchase. Message/data rates may apply; reply STOP to opt out of texts. See our <a href="/privacy/">Privacy Policy</a>.</label>
+<label class="field-check"><input name="consent" required="" type="checkbox"/> Yes — call and text me about my request. I agree Reserve Investment Group may contact me at the phone number I provided — including calls using an AI-generated voice and text messages — about my inquiry and related services. Message and data rates may apply. Text STOP to end texts; tell us anytime to stop calls. My consent is not a condition of buying anything. See our <a href="/privacy/">Privacy Policy</a>.</label>
 <button class="btn btn-primary btn-full" type="submit">Send me the checkup sheet</button>
 <p style="margin-top: var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted);">Prefer to start the full checkup now? <a href="/annuity-checkup/apply/" style="text-decoration: underline;">Answer a few questions</a> so your checkup is prepared before we talk — no surprises, no pitch.</p>
 </div>
@@ -164,7 +164,7 @@ export const ANNUITY_APPLY_BODY_HTML = `${THEME_CONTROL}
 </div>
 <div class="field"><label for="cemail">Email</label><input id="cemail" name="email" required="" type="email"/></div>
 <div class="field"><label for="cphone">Mobile phone</label><input id="cphone" name="phone" required="" type="tel"/></div>
-<label class="field-check"><input name="consent" required="" type="checkbox"/> Text me at this mobile number and contact me by phone or email about my Annuity Owner&#x27;s Checkup, including confirming my appointment. Consent is not a condition of purchase. Message/data rates may apply; reply STOP to opt out of texts. See our <a href="/privacy/">Privacy Policy</a>.</label>
+<label class="field-check"><input name="consent" required="" type="checkbox"/> Yes — call and text me about my request. I agree Reserve Investment Group may contact me at the phone number I provided — including calls using an AI-generated voice and text messages — about my inquiry and related services. Message and data rates may apply. Text STOP to end texts; tell us anytime to stop calls. My consent is not a condition of buying anything. See our <a href="/privacy/">Privacy Policy</a>.</label>
 <div class="form-row">
 <div class="field"><label for="cstate">State</label><select data-cfield="state" id="cstate"><option>Ohio</option><option>Michigan</option><option>Florida</option><option>Other state</option></select></div>
 <div class="field"><label for="cage">Age band</label><select data-cfield="age_band" id="cage"><option>55–59</option><option>60–64</option><option>65–69</option><option>70–75</option><option>76+</option></select></div>
