@@ -15,20 +15,20 @@
 // Product photography: ChatGPT image set, Dec 5, 2026 (public/store/).
 //
 // CHECKOUT LINK SLOTS: every buy button href comes from CHECKOUT below.
-// Each value is a PLACEHOLDER until the matching Stripe Payment Link is
-// created (5-minute activation steps live in the build report:
-// ~/workspace/your_files/rig-products/rig-store-build-report-2026-11-06.md).
-// Paste each live Stripe URL over its placeholder — one edit per slot,
-// nowhere else. Never hard-code a Stripe URL anywhere else in the site.
+// All five values are LIVE Stripe Payment Links (created Dec 5, 2026 in
+// live mode for Reserve Investment Group Incorporated; mapping verified
+// against the Dec 5 creation record and each URL returns HTTP 200).
+// To change a link, edit it here — one edit per slot, nowhere else.
+// Never hard-code a Stripe URL anywhere else in the site.
 export const CHECKOUT = {
   // "If Something Happens to Me" — Family Emergency Organizer
-  organizerPrint: "#checkout-pending-organizer-print", // $39.95 — collects email + shipping address
-  organizerPdf: "#checkout-pending-organizer-pdf", // $24.00 — collects email
-  organizerBundle: "#checkout-pending-organizer-bundle", // $49.00 — collects email + shipping address
+  organizerPrint: "https://buy.stripe.com/8x2fZhfZychP8ATgYX1oI00", // $39.95 — collects email + shipping address
+  organizerPdf: "https://buy.stripe.com/8x23cveVufu19EXbED1oI01", // $24.00 — collects email
+  organizerBundle: "https://buy.stripe.com/bJe6oHaFe6Xv04n6kj1oI02", // $49.00 — collects email + shipping address
   // Turning 65: The Medicare Decision Workbook (digital edition)
-  turning65Workbook: "#checkout-pending-turning65-workbook", // $16.99 — collects email
+  turning65Workbook: "https://buy.stripe.com/aFaaEXcNmgy56sL3871oI03", // $16.99 — collects email
   // The Merchant Money Kit (digital edition)
-  merchantMoneyKit: "#checkout-pending-merchant-money-kit", // $24.99 — collects email
+  merchantMoneyKit: "https://buy.stripe.com/6oUaEXbJifu1g3l0ZZ1oI04", // $24.99 — collects email
 } as const;
 
 // Microsoft Bookings — the same scheduling page the live /schedule route
