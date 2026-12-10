@@ -10,6 +10,11 @@ import {
 } from "./lib/folk";
 import { sendGraphMail } from "./lib/msgraph";
 import { turnstileConfigured, verifyTurnstileToken } from "./lib/turnstile";
+import {
+  buildIntakeLead,
+  defaultIntakeDeps,
+  processIntakeLead,
+} from "./lib/outbound-intake";
 
 const MAX_BODY_BYTES = 65_536;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -556,6 +561,43 @@ export const handler: Handler = async (event) => {
       const noteCreated = await folkCreateNote(personId, noteBody);
       if (!noteCreated) {
         console.error("[submit-lead] Folk note creation failed after lead persisted", { formId });
+      }
+
+      // Outbound trigger (source: website). The stamped §6.4 consent
+      // checkbox plus a phone number is the owner's definition of a
+      // callable website lead. processIntakeLead stamps the source key
+      // on this record and fires the Retell call — shadow-logged
+      // until OUTBOUND_LIVE is set, Medicare line excluded inside.
+      // A failure here never fails the lead: the record and the
+      // notifications below stand on their own.
+      if (phone) {
+        try {
+          const built = buildIntakeLead({
+            firstName,
+            lastName,
+            email,
+            phone,
+            source: "website",
+            consent,
+            line: typeof consentFieldValues.Line === "string" ? consentFieldValues.Line : undefined,
+            context: `Website form "${formId}" (${pageSlug})`,
+          });
+          if (built.ok) {
+            const intake = await processIntakeLead(built.lead, defaultIntakeDeps(), {
+              existingPerson: person,
+            });
+            console.log("[submit-lead] outbound intake trigger", {
+              formId,
+              called: intake.called,
+              shadow: intake.shadow,
+              reason: intake.reason ?? null,
+            });
+          } else {
+            console.log("[submit-lead] outbound intake skipped", { formId, error: built.error });
+          }
+        } catch (intakeError) {
+          console.error("[submit-lead] outbound intake trigger failed (lead unaffected)", intakeError);
+        }
       }
     } catch (crmError) {
       console.error("[submit-lead] Folk forwarding failed", crmError);

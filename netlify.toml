@@ -56,3 +56,13 @@
                                         to = "/insights/"
                                           status = 301
                                 
+
+[[redirects]]
+  from = "/protect"
+  to = "/schedule/"
+  status = 302
+
+[[redirects]]
+  from = "/protect/"
+  to = "/schedule/"
+  status = 302
