@@ -63,6 +63,32 @@ describe("createFolkSequenceWriter (real adapter, stubbed API)", () => {
     });
   });
 
+  it("createTask posts the verified Folk task shape and returns the ID (W1)", async () => {
+    process.env.FOLK_API_KEY = "folk-test-key";
+    const calls: Array<{ url: string; init?: RequestInit }> = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        calls.push({ url: String(url), init });
+        return jsonResponse({ data: { id: "tsk_123" } });
+      })
+    );
+    const writer = createFolkSequenceWriter();
+    const id = await writer.createTask("per_1", {
+      title: "Follow up: Alex (engaged)",
+      dueAt: "2026-12-15",
+      description: "Staged by W1 Loop Closer.",
+    });
+    expect(id).toBe("tsk_123");
+    expect(calls[0]?.url).toBe("https://api.folk.app/v1/tasks");
+    const sent = JSON.parse(String(calls[0]?.init?.body)) as Record<string, unknown>;
+    expect(sent).toMatchObject({
+      entity: { id: "per_1" },
+      title: "Follow up: Alex (engaged)",
+      dueAt: "2026-12-15",
+    });
+  });
+
   it("returns false (no PATCH) when the person cannot be fetched", async () => {
     process.env.FOLK_API_KEY = "folk-test-key";
     const fetchMock = vi.fn(async () => ({ ok: false, status: 404, json: async () => ({}) }) as unknown as Response);

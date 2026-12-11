@@ -13,6 +13,12 @@ import {
   transitionForCallOutcome,
   type CallDisposition,
 } from "./lib/outbound-stops";
+import {
+  createShadowDraftStager,
+  stageW1FollowUp,
+  type W1StagingDeps,
+  type W1StagingRecord,
+} from "./lib/outbound-w1";
 import type { SequenceLead } from "./lib/outbound-engine";
 
 // Retell end-of-call webhook — the call-outcome leg (spec §5.3.4).
@@ -47,6 +53,10 @@ const DISPOSITIONS: ReadonlySet<string> = new Set([
 export type RetellWebhookDeps = {
   resolveLead: (evt: RetellCallEvent) => Promise<SequenceLead | null>;
   writer: FolkSequenceWriter;
+  /** W1 Loop Closer staging (task + draft + register), run after the
+   * note for call_analyzed events only. Optional: callers that do not
+   * wire it get the pre-merge behavior exactly. */
+  w1?: W1StagingDeps;
 };
 
 export async function defaultResolveRetellLead(evt: RetellCallEvent): Promise<SequenceLead | null> {
@@ -65,7 +75,7 @@ export async function handleRetellCallEvent(
   evt: RetellCallEvent,
   deps: RetellWebhookDeps,
   now: Date = new Date()
-): Promise<{ handled: boolean; reason?: string; disposition?: string }> {
+): Promise<{ handled: boolean; reason?: string; disposition?: string; w1?: W1StagingRecord }> {
   if (evt.event !== "call_analyzed" && evt.event !== "call_ended") {
     return { handled: false, reason: "event_ignored" };
   }
@@ -95,6 +105,10 @@ export async function handleRetellCallEvent(
   );
   const fields: Record<string, unknown> = { ...result.folkFields };
   const noteParts = [result.note];
+  // W1 MERGE: the call summary lands on this same §6.6 note. W1 never
+  // writes a second note; its remaining steps (task + draft) run after
+  // this one is written — see lib/outbound-w1.ts.
+  if (evt.callSummary) noteParts.push(`Summary: ${evt.callSummary}`);
   // The agent's remaining post-call fields land on the same §6.6 note
   // so Bethany sees the full outcome in one place.
   if (evt.booked !== undefined) noteParts.push(`Booked: ${evt.booked ? "yes" : "no"}`);
@@ -107,8 +121,13 @@ export async function handleRetellCallEvent(
     const clean = evt.transcript.replace(/\s+/g, " ").trim();
     noteParts.push(`Transcript (first 500 chars): ${clean.slice(0, 500)}`);
   }
+  if (deps.w1 && evt.event === "call_analyzed") {
+    noteParts.push(
+      "W1 Loop Closer: follow-up task + draft staging recorded for this call (draft-only worker; nothing was sent)."
+    );
+  }
   await deps.writer.updateWorkflowFields(lead.personId, fields);
-  await deps.writer.createNote(lead.personId, noteParts.join("\n"));
+  const noteId = await deps.writer.createNoteWithId(lead.personId, noteParts.join("\n"));
   emitShadowLog({
     source: "retell-webhook",
     personId: lead.personId,
@@ -119,7 +138,15 @@ export async function handleRetellCallEvent(
       urgent: result.transition?.urgent ?? false,
     },
   });
-  return { handled: true, disposition };
+
+  // W1 staging runs only on call_analyzed (the Python consumer ignores
+  // call_ended before the register; the sequence outcome above still
+  // applies to both, as before the merge).
+  let w1: W1StagingRecord | undefined;
+  if (deps.w1 && evt.event === "call_analyzed") {
+    w1 = await stageW1FollowUp(evt, lead, disposition, noteId, deps.w1, now);
+  }
+  return { handled: true, disposition, ...(w1 ? { w1 } : {}) };
 }
 
 export const handler: Handler = async (event) => {
@@ -154,9 +181,19 @@ export const handler: Handler = async (event) => {
     return { statusCode: 200, body: JSON.stringify({ ok: true, ignored: "not_a_call_event" }) };
   }
 
+  const writer = createOutboundWriter();
   const result = await handleRetellCallEvent(evt, {
     resolveLead: defaultResolveRetellLead,
-    writer: createOutboundWriter(),
+    writer,
+    // W1 staging rides the same writer (shadow-logging until
+    // OUTBOUND_LIVE) and the shadow draft stager: no Gmail path exists
+    // in this tree yet, so drafts are recorded, never created, until
+    // the on-switch provisions one. See lib/outbound-w1.ts.
+    w1: {
+      writer,
+      stageDraft: createShadowDraftStager(),
+      expectedAgentId: process.env.RETELL_AGENT_ID || undefined,
+    },
   });
 
   return {

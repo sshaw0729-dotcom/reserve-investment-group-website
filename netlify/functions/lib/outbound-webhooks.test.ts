@@ -260,3 +260,105 @@ describe("handleRetellCallEvent — call outcomes land in Folk", () => {
     expect(handoff).toMatchObject({ handled: true, disposition: "human_requested" });
   });
 });
+
+describe("handleRetellCallEvent — W1 Loop Closer merge", () => {
+  const w1For = (writer: MockFolkWriter, stageDraft?: () => Promise<string | null>) => ({
+    writer,
+    stageDraft: stageDraft ?? (async () => "draft_mock_001"),
+    expectedAgentId: "agent_test",
+  });
+  const leadWithEmail = { ...stubLead, email: "alex@example.com" };
+  // Friday 2026-12-11, noon ET.
+  const FRIDAY = new Date("2026-12-11T17:00:00.000Z");
+
+  it("extends the single note with the summary and stages task + draft", async () => {
+    const writer = new MockFolkWriter();
+    const result = await handleRetellCallEvent(
+      {
+        event: "call_analyzed",
+        callId: "call_w1_1",
+        agentId: "agent_test",
+        personId: "p-stub",
+        disposition: "engaged",
+        callSummary: "Discussed the protection review; wants an evening callback.",
+        callbackPreference: "2026-12-15",
+      },
+      { resolveLead: async () => leadWithEmail, writer, w1: w1For(writer) },
+      FRIDAY
+    );
+    expect(result).toMatchObject({ handled: true, disposition: "engaged" });
+    // ONE note — the merge never stacks a second W1 note.
+    expect(writer.notes).toHaveLength(1);
+    expect(writer.notes[0]?.content).toContain("Summary: Discussed the protection review");
+    expect(writer.tasks).toHaveLength(1);
+    expect(writer.tasks[0]?.input.title).toContain("Follow up: Alex (engaged)");
+    expect(result.w1).toMatchObject({
+      status: "AGENT-STAGED",
+      folk_note_id: "nte_mock_001",
+      folk_task_id: "tsk_mock_001",
+      task_due_at: "2026-12-15",
+      draft_status: "STAGED",
+      gmail_draft_id: "draft_mock_001",
+    });
+  });
+
+  it("defaults the task due date to the next business day", async () => {
+    const writer = new MockFolkWriter();
+    const result = await handleRetellCallEvent(
+      { event: "call_analyzed", callId: "call_w1_2", agentId: "agent_test", personId: "p-stub", disposition: "engaged" },
+      { resolveLead: async () => leadWithEmail, writer, w1: w1For(writer) },
+      FRIDAY
+    );
+    // Friday Dec 11 ET -> Monday Dec 14.
+    expect(result.w1?.task_due_at).toBe("2026-12-14");
+  });
+
+  it("refuses the draft on a detected opt-out but still stages the task", async () => {
+    const writer = new MockFolkWriter();
+    const stageDraft = vi.fn(async () => "draft_should_not_exist");
+    const result = await handleRetellCallEvent(
+      { event: "call_analyzed", callId: "call_w1_3", agentId: "agent_test", personId: "p-stub", disposition: "engaged", optoutDetected: true },
+      { resolveLead: async () => leadWithEmail, writer, w1: w1For(writer, stageDraft) },
+      FRIDAY
+    );
+    expect(result.w1).toMatchObject({ draft_status: "SKIPPED_OPTOUT", gmail_draft_id: null });
+    expect(stageDraft).not.toHaveBeenCalled();
+    expect(writer.tasks).toHaveLength(1);
+  });
+
+  it("skips staging (not the outcome write) on an agent mismatch", async () => {
+    const writer = new MockFolkWriter();
+    const result = await handleRetellCallEvent(
+      { event: "call_analyzed", callId: "call_w1_4", agentId: "agent_other", personId: "p-stub", disposition: "booked" },
+      { resolveLead: async () => leadWithEmail, writer, w1: w1For(writer) },
+      FRIDAY
+    );
+    expect(result).toMatchObject({ handled: true, disposition: "booked" });
+    expect(result.w1).toMatchObject({ status: "SKIPPED", reason: "agent_mismatch" });
+    expect(writer.tasks).toHaveLength(0);
+    expect(writer.notes).toHaveLength(1);
+  });
+
+  it("does not stage on call_ended", async () => {
+    const writer = new MockFolkWriter();
+    const result = await handleRetellCallEvent(
+      { event: "call_ended", callId: "call_w1_5", agentId: "agent_test", personId: "p-stub", disposition: "booked" },
+      { resolveLead: async () => leadWithEmail, writer, w1: w1For(writer) },
+      FRIDAY
+    );
+    expect(result).toMatchObject({ handled: true, disposition: "booked" });
+    expect(result.w1).toBeUndefined();
+    expect(writer.tasks).toHaveLength(0);
+  });
+
+  it("skips the draft when the lead has no email", async () => {
+    const writer = new MockFolkWriter();
+    const result = await handleRetellCallEvent(
+      { event: "call_analyzed", callId: "call_w1_6", agentId: "agent_test", personId: "p-stub", disposition: "engaged" },
+      { resolveLead: async () => stubLead, writer, w1: w1For(writer) },
+      FRIDAY
+    );
+    expect(result.w1).toMatchObject({ draft_status: "SKIPPED_NO_EMAIL" });
+    expect(writer.tasks).toHaveLength(1);
+  });
+});

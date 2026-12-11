@@ -138,6 +138,13 @@ export async function folkFindPersonByPhone(phone: string): Promise<FolkPerson |
 }
 
 export async function folkCreateNote(personId: string, content: string): Promise<boolean> {
+  return (await folkCreateNoteWithId(personId, content)) !== null;
+}
+
+/** Same write as folkCreateNote, but returns the created note's ID.
+ * The W1 Loop Closer register chain (call ID -> note ID -> task ID ->
+ * draft ID) needs the ID the boolean wrapper discards. */
+export async function folkCreateNoteWithId(personId: string, content: string): Promise<string | null> {
   try {
     const res = await fetch(`${FOLK_API_BASE}/notes`, {
       method: "POST",
@@ -148,9 +155,42 @@ export async function folkCreateNote(personId: string, content: string): Promise
         content,
       }),
     });
-    return res.ok;
+    if (!res.ok) return null;
+    const payload = (await res.json()) as FolkEnvelope<{ id?: string }>;
+    return payload.data?.id ?? null;
   } catch {
-    return false;
+    return null;
+  }
+}
+
+/** POST /tasks — body shape (entity, title, dueAt required;
+ * description; assignedUsers) verified against Folk's developer docs
+ * and the live API by the HQ worker pilots (2026-12-11). Returns the
+ * created task's ID, or null on any failure. */
+export async function folkCreateTask(
+  personId: string,
+  input: { title: string; dueAt: string; description?: string; assignedUserIds?: string[] }
+): Promise<string | null> {
+  try {
+    const body: Record<string, unknown> = {
+      entity: { id: personId },
+      title: input.title,
+      dueAt: input.dueAt,
+    };
+    if (input.description) body.description = input.description;
+    if (input.assignedUserIds?.length) {
+      body.assignedUsers = input.assignedUserIds.map((id) => ({ id }));
+    }
+    const res = await fetch(`${FOLK_API_BASE}/tasks`, {
+      method: "POST",
+      headers: folkHeaders(),
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) return null;
+    const payload = (await res.json()) as FolkEnvelope<{ id?: string }>;
+    return payload.data?.id ?? null;
+  } catch {
+    return null;
   }
 }
 

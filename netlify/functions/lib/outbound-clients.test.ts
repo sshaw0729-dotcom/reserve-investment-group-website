@@ -186,6 +186,25 @@ describe("webhook payload parsers + signature", () => {
     expect(parseRetellCallEvent({ event: "agent_updated" })).toBeNull();
   });
 
+  it("parseRetellCallEvent extracts agent_id + call_summary (W1 merge fields)", () => {
+    const evt = parseRetellCallEvent({
+      event: "call_analyzed",
+      call: {
+        call_id: "call_2",
+        agent_id: "agent_749d2dd9e2474711bff2d69f8b",
+        metadata: { folk_person_id: "p2" },
+        call_analysis: {
+          call_summary: "Discussed the review; wants an evening callback.",
+          custom_analysis_data: { disposition: "engaged" },
+        },
+      },
+    });
+    expect(evt).toMatchObject({
+      agentId: "agent_749d2dd9e2474711bff2d69f8b",
+      callSummary: "Discussed the review; wants an evening callback.",
+    });
+  });
+
   it("verifyRetellSignature accepts a correctly signed body only", () => {
     process.env.RETELL_API_KEY = "retell-signing-key";
     const body = JSON.stringify({ event: "call_ended", call: { call_id: "c1" } });

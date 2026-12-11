@@ -139,10 +139,15 @@ export function verifyRetellSignature(rawBody: string, signature: string | undef
 export type RetellCallEvent = {
   event: string;
   callId?: string;
+  agentId?: string;
   toNumber?: string;
   fromNumber?: string;
   personId?: string;
   disposition?: string;
+  /** Retell's own narrative summary (call_analysis.call_summary).
+   * Added for the W1 Loop Closer merge: the summary lands on the
+   * webhook's single §6.6 note instead of a second W1 note. */
+  callSummary?: string;
   // The agent's remaining post-call analysis fields ("RIG — Website
   // Lead Follow-Up" post-call data). disposition stays the primary
   // signal; these refine it — see effectiveDisposition.
@@ -181,6 +186,8 @@ export function parseRetellCallEvent(payload: unknown): RetellCallEvent | null {
   return {
     event,
     callId: typeof call.call_id === "string" ? call.call_id : undefined,
+    agentId: typeof call.agent_id === "string" ? call.agent_id : undefined,
+    callSummary: asText(analysis.call_summary),
     toNumber: typeof call.to_number === "string" ? call.to_number : undefined,
     fromNumber: typeof call.from_number === "string" ? call.from_number : undefined,
     personId: typeof metadata.folk_person_id === "string" ? metadata.folk_person_id : undefined,
