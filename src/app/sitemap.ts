@@ -65,6 +65,13 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "/wealth-management-cleveland/", priority: 0.6 },
   { path: "/manufacturing-business-advisors/", priority: 0.6 },
   { path: "/shaker-heights/retirement-planning-for-executives/", priority: 0.6 },
+  // RIG Store routes added at go-live 2026-12-09 (owner deploy stamp).
+  // /store/thank-you/ deliberately excluded — noindex by design.
+  { path: "/store/", priority: 0.7 },
+  { path: "/store/if-something-happens-to-me/", priority: 0.6 },
+  { path: "/store/turning-65-workbook/", priority: 0.6 },
+  { path: "/store/merchant-money-kit/", priority: 0.6 },
+  { path: "/store/next-step/", priority: 0.5 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

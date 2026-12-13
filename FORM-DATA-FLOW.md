@@ -19,6 +19,25 @@ Browser form → Next.js server route / Netlify Function →
   11. Apply the approved data-retention policy at the CRM/destination
   12. Support deletion requests per the firm's privacy policy
 
+## Spam gate — Cloudflare Turnstile (implemented 2026-10-31)
+
+Every lead form (the shared React `LeadForm`, and all funnel forms via
+`wireMultiStepForm`/`submitFunnelLead`, including the Medicare
+one-pager, the quote worksheets, and the Annuity Checkup opt-in and
+application) renders a Cloudflare Turnstile widget before its submit
+button and sends the resulting token with the submission.
+`netlify/functions/submit-lead` verifies the token with Cloudflare
+(`netlify/functions/lib/turnstile.ts`) before any Folk record or alert
+email is created; a missing or failed token is rejected with 403. This
+sits alongside the pre-existing honeypot field.
+
+Activation state: the gate is code-complete but inert until two
+environment variables are set in Netlify (site key
+`NEXT_PUBLIC_TURNSTILE_SITE_KEY`, secret `TURNSTILE_SECRET_KEY`) and
+the site is redeployed — see `.env.example`. While unconfigured, no
+widget renders and the function logs that verification was skipped, so
+lead flow is unchanged.
+
 ## Alternative: Netlify Forms
 
 Permitted only after verifying current suitability for privacy controls,
